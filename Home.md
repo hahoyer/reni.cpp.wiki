@@ -1,3 +1,10 @@
 reni.cpp ist eine experimentelle Implementation einer Programmiersprache namens "Reni".
 Zum Implementieren wird C++ benutzt. Die Entwicklungsumgebung ist Microsoft Visual Studio mit Resharper C++. 
 "Reni" ist eine in Entwicklung begriffene Programmierspache. "Reni" ist streng getypt, funktional, stark generisch, maschinennah (nicht maschinenabhängig!) aber auch high-level. 
+
+# "Hello world" 
+Die einfachsten Elemente von "Reni" sind ganze Zahlen. Da gibt es nicht viel zu sagen: Folgen von Ziffern 0-9, eventuell mit einem vorangestellten Minuszeichen (-). 
+Ein bisschen komplexere Elemente sind Zeichenketten. Das sind irgendwelche Zeichen, die von einfachen (') oder doppelten (") Anführungsstrichen begrenzt sind. 
+Folgendes ist dabei zu beachten:
+1. Die Anführungsstriche am Anfang und am Ende müssen gleich sein. Beispiele: "asdf" oder 'qwer'
+2. Wenn die Zeichen der Zeichenkette das Anführungsstrichzeichen enthalten müssen, so muss es verdoppelt werden. Beispiele: "sag ""Thüss""" oder 'L''Oreal'
