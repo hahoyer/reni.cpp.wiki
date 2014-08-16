@@ -9,8 +9,8 @@ Folgendes ist dabei zu beachten:
 
 Es gibt einige vordefinierte Namen für Sachen. Eins davon ist "dump_print". Damit wird etwas in die Console, ein Logfile oder das Debug-Output-Fenster ausgegeben.   
 Beispiel:  
-`1 dump_print`    
-Dieses erste kleine Programm wird eine 1 in die Console oder so schreiben.       
+`42 dump_print`    
+Dieses erste kleine Programm wird eine 42 in die Console oder so schreiben.       
 2. Beispiel:  
 `"Hallo world" dump_print`  
 Das ist das allseits berühmte Hallo-World-Programm in "Reni".  
