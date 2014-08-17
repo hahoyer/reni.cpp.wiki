@@ -4,7 +4,7 @@ Ein bisschen komplexere Elemente sind Zeichenketten. Das sind irgendwelche Zeich
 Folgendes ist dabei zu beachten:    
 1. Die Anführungsstriche am Anfang und am Ende müssen gleich sein. Beispiele: `"asdf"` oder `'qwer'`    
 2. Wenn die Zeichen der Zeichenkette das Anführungsstrichzeichen enthalten müssen, so muss es verdoppelt werden.   
-   Beispiele: `"Sag ""Tschüss"", Dieter"` oder `'L''Oreal'` aber `"L'Oreal"` oder `'Sag "Tschüss", Dieter'`  
+   Beispiele: `"Sag ""Tschüss"", Dieter"` oder `'L''Oreal'`. Aber: `"L'Oreal"` oder `'Sag "Tschüss", Dieter'`  
 3. Eine Zeichenkette kann nicht über mehr als eine Zeile gehen.   
 
 Es gibt einige vordefinierte Namen für Sachen. Eins davon ist "dump_print". Damit wird etwas in die Console, ein Logfile oder das Debug-Output-Fenster ausgegeben.   
