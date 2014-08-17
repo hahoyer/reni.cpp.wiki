@@ -12,5 +12,5 @@ Beispiel:
 `42 dump_print`    
 Dieses erste kleine Programm wird eine 42 in die Console oder so schreiben.       
 2. Beispiel:  
-`"Hallo world" dump_print`  
+`"Hello world" dump_print`  
 Das ist das allseits berühmte Hallo-World-Programm in "Reni".  
