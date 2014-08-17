@@ -13,4 +13,4 @@ Beispiel:
 Dieses erste kleine Programm wird eine 42 in die Console oder so schreiben.       
 2. Beispiel:  
 `"Hello world" dump_print`  
-Das ist das allseits berühmte Hallo-World-Programm in "Reni".  
+Das ist das allseits berühmte Hello-World-Programm in "Reni".  
