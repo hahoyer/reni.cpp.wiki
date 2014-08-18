@@ -87,7 +87,7 @@ Damit das eindeutig wird, muß man hier Klammern setzen. Die Konsole enthält na
 Auch bei den Klammern ist man nicht auf eine Sorte festgelegt. Man kann, wie im Beispiel runde Klammern verwenden, aber auch eckige ([) (]) oder geschweifte ({) (}). Wie bei den Listentrennzeichen Semikolon und Komma ist es bei den Klammern ebenfalls unerheblich, welche verwendet werden. Sie müssen lediglich zusammen passen. Das hilft, wenn es mal komplexer wird:
     
     {
-    	[0, (Name: "Konrad", Vorname: "Adenauer", Start: 1949)];
+    	[0, (Name: "Adenauer", Vorname: "Konrad", Start: 1949)];
     	[1, (Name: "Ehrhard", Vorname: "Ludwig", Start: 1963)];
     	[2, (Name: "Kiesinger", Vorname: "Kurt", Vorname2: "Georg", Start: 1966)];
     	[3, (Name: "Brandt", Vorname: "Willy", Start: 1969)];
