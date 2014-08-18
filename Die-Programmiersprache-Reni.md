@@ -1,16 +1,100 @@
-# "Hello world" 
-Die einfachsten Elemente von "Reni" sind ganze Zahlen. Da gibt es nicht viel zu sagen: Folgen von Ziffern 0-9, eventuell mit einem vorangestellten Minuszeichen (-).   
-Ein bisschen komplexere Elemente sind Zeichenketten. Das sind irgendwelche Zeichen, die von einfachen (') oder doppelten (") Anführungsstrichen begrenzt sind.  
-Folgendes ist dabei zu beachten:    
-1. Die Anführungsstriche am Anfang und am Ende müssen gleich sein. Beispiele: `"asdf"` oder `'qwer'`    
-2. Wenn die Zeichen der Zeichenkette das Anführungsstrichzeichen enthalten müssen, so muss es verdoppelt werden.   
-   Beispiele: `"Sag ""Tschüss"", Dieter"` oder `'L''Oreal'`. Aber: `"L'Oreal"` oder `'Sag "Tschüss", Dieter'`  
-3. Eine Zeichenkette kann nicht über mehr als eine Zeile gehen.   
+## 1. "Hello world" 
+Die einfachsten Elemente von "Reni" sind **ganze Zahlen**. Da gibt es nicht viel zu sagen: Folgen von Ziffern 0-9, eventuell mit einem vorangestellten Minuszeichen (-).
 
-Es gibt einige vordefinierte Namen für Sachen. Eins davon ist "dump_print". Damit wird etwas in die Console, ein Logfile oder das Debug-Output-Fenster ausgegeben.   
-Beispiel:  
-`42 dump_print`    
+Ein wenig komplexere Elemente sind **Zeichenketten**. Das sind irgendwelche Zeichen, die von einfachen (') oder doppelten (") Anführungsstrichen begrenzt sind.
+
+Folgendes ist dabei zu beachten:
+
+1. Die Anführungsstriche am Anfang und am Ende müssen gleich sein.   
+Beispiele:  
+ `"asdf"`  
+oder  
+`'qwer'`    
+2. Wenn die Zeichen der Zeichenkette das Anführungsstrichzeichen enthalten müssen, so muss es verdoppelt werden.   
+   Beispiele:     
+   `"Sag ""Tschüss"", Dieter"`  
+   oder  
+   `'L''Oreal'`.  
+   Aber:  
+   `"L'Oreal"`  
+   oder  
+   `'Sag "Tschüss", Dieter'`  
+3. Eine Zeichenkette kann nicht über mehr als eine Zeile gehen.
+
+Es gibt einige **vordefinierte Namen** für Sachen. Eins davon ist "dump_print". Damit wird etwas in die Console, ein Logfile oder das Debug-Output-Fenster ausgegeben.   
+
+
+- Beispiel:  
+ `42 dump_print`  
 Dieses erste kleine Programm wird eine 42 in die Console oder so schreiben.       
 2. Beispiel:  
-`"Hello world" dump_print`  
+   `"Hello world" dump_print`  
 Das ist das allseits berühmte Hello-World-Programm in "Reni".  
+
+## 2. Namensgebung
+Beim Programmieren ist es wichtig, Dingen einen Namen zu geben. Das geht so:
+
+    x: 157
+
+Das Beispiel definiert ein Synonym "x" für die Zahl 157.
+
+Es gibt zwei Sorten von Namen. 
+
+Die erste Variante besteht aus einer Folge von Buchstaben, Ziffern und dem Unterstrich (_). Sie wird **alphanumerischer Name** genannt,
+
+Folgendes ist dabei zu beachten:
+
+1. Diese Namen dürfen nicht mit einer Ziffer beginnen.
+2. Groß- und Kleinschreibung ist wichtig.
+
+Beispiele: `_` `a` `A` `asdf` `a12` `a_d` `FileName` `_1`  
+Beispiele, die keine Namen sind: `1a` `1` `1_`  
+
+Die zweite Variante besteht aus einem oder mehreren Symbolen. Sie wird **Symbol** oder **Symbolgruppe** genannt.
+Es sind folgende Symbole erlaubt: `°^!²§³$%&/=?\@€*+~><|:.-`. Solche Namen werden immer aus aufeinander folgenden Symbolen gebildet. Zum Beispiel ist `*-` ein Name.
+
+Für beide Arten von Namen ist noch folgendes zu beachten:
+
+1. Manche Namen haben in bestimmten Situation eine vordefinierte Bedeutung. Ein Beispiel ist das bereits beschriebene dump_print. 
+4. Manche Namen sind reserviert. Beispiele folgen.
+
+## 3. Und und und...##
+
+Programme, die aus nur einer Zeile bestehen, sind zumeist nicht sehr sinnvoll. Deshalb kann man auch mehrere Sachen hintereinamder schreiben. Das geht so:
+
+    x : 157;
+    *- : "Ein Stern und ein Minus"
+
+Hier werden zwei Synonyme definiert: das "x" für die Zahl 157 und die Symbolgruppe "*-" für die Zeichenkette "Ein Stern und ein Minus". Die zwei einzelnen Definitionen werden durch ein Semikolon (;) oder ein Komma (,) getrennt. Welches von beiden man verwendet, ist egal, es muß nur bei längeren solchen Listen immer dassselbe sein, sonst gibts einen Fehler.
+Ob man einen Zeilenumbruch verwendet oder nicht, ist für die Bedeutung des Programms unerheblich. Es steigert aber unter Umständen die Lesbarkeit.
+
+Nicht jede solche Anweisung mus einen Namen definieren: 
+
+    x : 157;
+    x dump_print;
+    *- : "Ein Stern und ein Minus";
+    *- dump_print
+    
+Hiermit werden wieder "x" und "*-" definert und danach ihre Werte in die Konsole ausgegeben. Also: `157Ein Stern und ein Minus`. (Man beachte, dass beide Ausgaben blöderweise direkt hintereinander erfolgen. Wie das besser geht, kommt später.)
+
+So eine Folge von Ausdrücken kann an allen Stellen verwendet werden. Beispiel:
+    
+    x: (4, 8, 15, 16, 23, 42);
+    ("Die Lottozahlen lauten: "; x; "Wir gratulieren den Gewinnern.") dump_print
+    
+
+Damit das eindeutig wird, muß man hier Klammern setzen. Die Konsole enthält nach diesen Anweisungen: `(Die Lottozahlen lauten: , (4, 8, 15, 16, 23, 42), Wir gratulieren den Gewinnern.)`  
+Auch bei den Klammern ist man nicht auf eine Sorte festgelegt. Man kann, wie im Beispiel runde Klammern verwenden, aber auch eckige ([) (]) oder geschweifte ({) (}). Wie bei den Listentrennzeichen Semikolon und Komma ist es bei den Klammern ebenfalls unerheblich, welche verwendet werden. Sie müssen lediglich zusammen passen. Das hilft, wenn es mal komplexer wird:
+    
+    {
+    	[0, (Name: "Konrad", Vorname: "Adenauer", Start: 1949)];
+    	[1, (Name: "Ehrhard", Vorname: "Ludwig", Start: 1963)];
+    	[2, (Name: "Kiesinger", Vorname: "Kurt", Vorname2: "Georg", Start: 1966)];
+    	[3, (Name: "Brandt", Vorname: "Willy", Start: 1969)];
+    	[4, (Name: "Schmidt", Vorname: "Helmut", Start: 1974)];
+    	[5, (Name: "Kohl", Vorname: "Helmut", Start: 1982)];
+    	[6, (Name: "Schröder", Vorname: "Gerhard", Start: 1998)];
+    	[7, (Name: "Merkel", Vorname: "Angela", Start: 2005)]
+    }
+
+ 
