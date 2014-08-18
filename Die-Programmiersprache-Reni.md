@@ -65,7 +65,7 @@ Programme, die aus nur einer Zeile bestehen, sind zumeist nicht sehr sinnvoll. D
     x : 157;
     *- : "Ein Stern und ein Minus"
 
-Hier werden zwei Synonyme definiert: das "x" für die Zahl 157 und die Symbolgruppe "*-" für die Zeichenkette "Ein Stern und ein Minus". Die zwei einzelnen Definitionen werden durch ein Semikolon (;) oder ein Komma (,) getrennt. Welches von beiden man verwendet, ist egal, es muß nur bei längeren solchen Listen immer dassselbe sein, sonst gibts einen Fehler.
+Hier werden zwei Synonyme definiert: das "x" für die Zahl 157 und die Symbolgruppe "*-" für die Zeichenkette "Ein Stern und ein Minus". Die zwei einzelnen Definitionen werden durch ein Semikolon (;) oder ein Komma (,) getrennt. Welches von beiden man verwendet, ist egal, es muß nur bei längeren solchen **Listen** immer dassselbe sein, sonst gibts einen Fehler.
 Ob man einen Zeilenumbruch verwendet oder nicht, ist für die Bedeutung des Programms unerheblich. Es steigert aber unter Umständen die Lesbarkeit.
 
 Nicht jede solche Anweisung mus einen Namen definieren: 
@@ -86,6 +86,7 @@ So eine Folge von Ausdrücken kann an allen Stellen verwendet werden. Beispiel:
 Damit das eindeutig wird, muß man hier Klammern setzen. Die Konsole enthält nach diesen Anweisungen: `(Die Lottozahlen lauten: , (4, 8, 15, 16, 23, 42), Wir gratulieren den Gewinnern.)`  
 Auch bei den Klammern ist man nicht auf eine Sorte festgelegt. Man kann, wie im Beispiel runde Klammern verwenden, aber auch eckige ([) (]) oder geschweifte ({) (}). Wie bei den Listentrennzeichen Semikolon und Komma ist es bei den Klammern ebenfalls unerheblich, welche verwendet werden. Sie müssen lediglich zusammen passen. Das hilft, wenn es mal komplexer wird:
     
+    AlleKanzler : 
     {
     	[0, (Name: "Adenauer", Vorname: "Konrad", Start: 1949)];
     	[1, (Name: "Ehrhard", Vorname: "Ludwig", Start: 1963)];
@@ -97,4 +98,15 @@ Auch bei den Klammern ist man nicht auf eine Sorte festgelegt. Man kann, wie im 
     	[7, (Name: "Merkel", Vorname: "Angela", Start: 2005)]
     }
 
- 
+## 4. Ausdrücke ##
+Statt Zahlen oder Zeichenketten kann man auch kompliziertere Ausdrücke benutzen. Es gibt eine Menge vordefinierter Operationen, die dafür verwendet werden könnten. Später werden wir noch sehen, wie man auch selbst neue Operationen definieren kann.
+
+Für Zahlen gibt es die Rechenoperationen Plus (+), Minus (-), Mal (*), Geteilt-durch (/) und Modulo (\\). Diese Operationen ergeben wieder eine Zahl. 
+
+Ausserdem gibt es die Vergleichsopertatoren Kleiner (<), Größer (>), Gleich (=), Kleiner-Gleich (<=), Größer-Gleich (>=) und Ungleich (<>). Diese ergeben einen booleschen Wert, der "true" oder "false" sein kann.
+
+Für Listen gibt es den absichtlich häßlichen Operator "\_A\_T_", mit dem man auf einzelne Elemente der Liste zugreifen kann. Das wird benötigt, wenn man auf Elemente ohne Synonym zugreifen muß. Zum Beispiel ergibt `AlleKanzler _A_T_ 2 _A_T_ 1 Name` das Ergebnis "Kiesinger". Man hätte auch - noch schlimmer - `AlleKanzler _A_T_ 2 _A_T_ 1 _A_T_ 0` schreiben können.
+
+*Bemerkung: Der At-Operator ist normalerweise nicht freigeschaltet. Damit das Beispiel tatsächlich funktioniert, müßten noch Zugriffsrechte erweitert werden. Wie das funktioniert, wird später erklärt.* 
+
+## 5. Funktionen ##
