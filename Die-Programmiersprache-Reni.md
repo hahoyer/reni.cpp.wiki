@@ -103,7 +103,7 @@ Statt Zahlen oder Zeichenketten kann man auch kompliziertere Ausdrücke benutzen
 
 Für Zahlen gibt es die Rechenoperationen Plus (+), Minus (-), Mal (*), Geteilt-durch (/) und Modulo (\\). Diese Operationen ergeben wieder eine Zahl. 
 
-Ausserdem gibt es die Vergleichsopertatoren Kleiner (<), Größer (>), Gleich (=), Kleiner-Gleich (<=), Größer-Gleich (>=) und Ungleich (<>). Diese ergeben einen booleschen Wert, der "true" oder "false" sein kann.
+Ausserdem gibt es die Vergleichsoperatoren Kleiner (<), Größer (>), Gleich (=), Kleiner-Gleich (<=), Größer-Gleich (>=) und Ungleich (<>). Diese ergeben einen booleschen Wert, der "true" oder "false" sein kann.
 
 Für Listen gibt es den absichtlich häßlichen Operator "\_A\_T_", mit dem man auf einzelne Elemente der Liste zugreifen kann. Das wird benötigt, wenn man auf Elemente ohne Synonym zugreifen muß. Zum Beispiel ergibt `AlleKanzler _A_T_ 2 _A_T_ 1 Name` das Ergebnis "Kiesinger". Man hätte auch - noch schlimmer - `AlleKanzler _A_T_ 2 _A_T_ 1 _A_T_ 0` schreiben können.
 
@@ -120,3 +120,11 @@ Beispiel:
 Es wird `(157, 20, (177, 137), false))` ausgegeben.
 
 ## 5. Funktionen ##
+
+Für richtige Programme unumgänglich sind **Funktionen**. Sie geben Vorschriften an und können in Ausdrücken verwendet werden. 
+Um eine Funktion zu definieren, werden das Lambda-Symbol "/\" und der eventuell Punkt (.) verwendet. Hier ein einfaches Beispiel:
+    
+    EinsDazu : /\ . + 1;
+    EinsDazu(15) dump_print
+    
+Es wird `16` ausgegeben. 
