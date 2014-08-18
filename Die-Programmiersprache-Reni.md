@@ -107,6 +107,16 @@ Ausserdem gibt es die Vergleichsopertatoren Kleiner (<), Größer (>), Gleich (=
 
 Für Listen gibt es den absichtlich häßlichen Operator "\_A\_T_", mit dem man auf einzelne Elemente der Liste zugreifen kann. Das wird benötigt, wenn man auf Elemente ohne Synonym zugreifen muß. Zum Beispiel ergibt `AlleKanzler _A_T_ 2 _A_T_ 1 Name` das Ergebnis "Kiesinger". Man hätte auch - noch schlimmer - `AlleKanzler _A_T_ 2 _A_T_ 1 _A_T_ 0` schreiben können.
 
-*Bemerkung: Der At-Operator ist normalerweise nicht freigeschaltet. Damit das Beispiel tatsächlich funktioniert, müßten noch Zugriffsrechte erweitert werden. Wie das funktioniert, wird später erklärt.* 
+*Bemerkung: Der At-Operator ist normalerweise nicht freigeschaltet. Damit das Beispiel tatsächlich funktioniert, müßten noch Zugriffsrechte erweitert werden. Wie das funktioniert, wird später erklärt.*
+
+Beispiel:
+    
+    x : 157;
+    y : x * 3 - 451;
+    z : (sum: x+y; diff: x-y);
+    b : z sum < z diff;
+    (x, y, z, b) dump_print
+    
+Es wird `(157, 20, (177, 137), false))` ausgegeben.
 
 ## 5. Funktionen ##
