@@ -89,7 +89,7 @@ Auch bei den Klammern ist man nicht auf eine Sorte festgelegt. Man kann, wie im 
     {
     	[0, (Name: "Adenauer", Vorname: "Konrad", Start: 1949)];
     	[1, (Name: "Ehrhard", Vorname: "Ludwig", Start: 1963)];
-    	[2, (Name: "Kiesinger", Vorname: "Kurt", Vorname2: "Georg", Start: 1966)];
+    	[2, (Name: "Kiesinger", Vorname: {"Kurt", "Georg"}, Start: 1966)];
     	[3, (Name: "Brandt", Vorname: "Willy", Start: 1969)];
     	[4, (Name: "Schmidt", Vorname: "Helmut", Start: 1974)];
     	[5, (Name: "Kohl", Vorname: "Helmut", Start: 1982)];
