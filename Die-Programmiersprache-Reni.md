@@ -124,7 +124,19 @@ Es wird `(157, 20, (177, 137), false))` ausgegeben.
 Für richtige Programme unumgänglich sind **Funktionen**. Sie geben Vorschriften an und können in Ausdrücken verwendet werden. 
 Um eine Funktion zu definieren, werden das Lambda-Symbol "/\" und eventuell das Argumentsymbol "/-\" verwendet. Hier ein einfaches Beispiel:
     
-    EinsDazu : /\ /-\ + 1;
+    EinsDazu : /\ ^ + 1;
     EinsDazu(15) dump_print
     
-Es wird `16` ausgegeben. 
+Es wird `16` ausgegeben.
+
+Funktionen können, wie andere Ausdrücke auch an so ziemlich allen Stellen verwendet werden. 
+
+Beispiel:
+    
+    x : 157;
+    y : x * 3 - 451;
+    z : /\(sum: ^ + y; diff: ^ - y);
+    b : z(x) sum < z(x) diff;
+    (x, y, z(x), b) dump_print
+    
+Es wird wieder `(157, 20, (177, 137), false))` ausgegeben.
