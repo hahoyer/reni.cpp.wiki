@@ -68,7 +68,7 @@ Programme, die aus nur einer Zeile bestehen, sind zumeist nicht sehr sinnvoll. D
 Hier werden zwei Synonyme definiert: das "x" für die Zahl 157 und die Symbolgruppe "\*-" für die Zeichenkette "Ein Stern und ein Minus". Die zwei einzelnen Definitionen werden durch ein Semikolon (;), ein Komma (,) oder einen Punkt (.) getrennt. Welches von dreien man verwendet, ist egal, es muß nur bei längeren solchen **Listen** immer dassselbe sein, sonst gibts einen Fehler.
 Ob man einen Zeilenumbruch verwendet oder nicht, ist für die Bedeutung des Programms unerheblich. Es steigert aber unter Umständen die Lesbarkeit.
 
-Nicht jede solche Anweisung mus einen Namen definieren: 
+Nicht jede solche Anweisung muss einen Namen definieren: 
 
     x : 157;
     x dump_print;
@@ -122,7 +122,7 @@ Es wird `(157, 20, (177, 137), false))` ausgegeben.
 ## 5. Funktionen ##
 
 Für richtige Programme unumgänglich sind **Funktionen**. Sie geben Vorschriften an und können in Ausdrücken verwendet werden. 
-Um eine Funktion zu definieren, werden das Lambda-Symbol "/\" und eventuell das Argumentsymbol "/-\" verwendet. Hier ein einfaches Beispiel:
+Um eine Funktion zu definieren, werden das Lambda-Symbol "/\" und eventuell das Argumentsymbol "^" verwendet. Hier ein einfaches Beispiel:
     
     EinsDazu : /\ ^ + 1;
     EinsDazu(15) dump_print
