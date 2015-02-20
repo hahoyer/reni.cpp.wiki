@@ -119,7 +119,7 @@ Beispiel:
     
 Es wird `(157, 20, (177, 137), false))` ausgegeben.
 ## 5. Klammerung ##
-Wenn man 3+4\*5 hinschreibt, so ist klar, dass man zuerst  4**5 rechnet und das Ergebnis zu 3 addiert. Das ist so, weil die Priorität der Operation "Mal" höher ist als die Priorität der Operation "Plus". Möchte man es anders, so muss man Klammern verwenden: (3+4)**5. Jetzt wird zuerst 3+4 gerechnet und das Ergebnis mit 5 multipliziert.
+Wenn man 3+4\*5 hinschreibt, so ist klar, dass man zuerst  4\*5 rechnet und das Ergebnis zu 3 addiert. Das ist so, weil die Priorität der Operation "Mal" höher ist als die Priorität der Operation "Plus". Möchte man es anders, so muss man Klammern verwenden: (3+4)\*5. Jetzt wird zuerst 3+4 gerechnet und das Ergebnis mit 5 multipliziert.
 Prioritäten und Klammern werden auch in Reni verwendet, um aus einem "Haufen" von Namen und Symbolen ein strukturiertes Programm zu machen. 
 Die Prioritätstabelle von Reni sieht folgendermassen aus:
 
