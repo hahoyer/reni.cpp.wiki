@@ -118,7 +118,28 @@ Beispiel:
     (x, y, z, b) dump_print
     
 Es wird `(157, 20, (177, 137), false))` ausgegeben.
+## 5. Klammerung ##
+Wenn man 3+4*5 hinschreibt, so ist klar, dass man zuerst  4*5 rechnet und das Ergebnis zu 3 addiert. Das ist so, weil die Priorität der Operation "Mal" höher ist als die Priorität der Operation "Plus". Möchte man es anders, so muss man Klammern verwenden: (3+4)*5. Jetzt wird zuerst 3+4 gerechnet und das Ergebnis mit 5 multipliziert.
+Prioritäten und Klammern werden auch in Reni verwendet, um aus einem "Haufen" von Namen und Symbolen ein strukturiertes Programm zu machen. 
+Die Prioritätstabelle von Reni sieht folgendermassen aus:
 
+1. Listentrennzeichen Punkt
+2. Listentrennzeichen Semikolon
+3. Listentrennzeichen Komma
+4. Die Lambda-Symbole "/\", "/!\" und "/\/\"
+5. Das Ausrufezeichen
+6. then und else
+7. Der Wertänderungsoperator ":="
+8. Die Vergleichsoperatoren "=" und "<>"
+9. Die Vergleichsoperatoren "<", "<=", ">" und ">="
+10. Die "Strichoperationen" Plus und Minus
+11. Die "Punktoperationen" Mal, Geteilt-Durch und Modulo
+12. Die Verkettungsoperatoren "<<" und "<<:="
+13. Die Instanzoperatoren ">>" und "_A_T_"
+14. Alles andere
+
+
+    
 ## 5. Funktionen ##
 
 Für richtige Programme unumgänglich sind **Funktionen**. Sie geben Vorschriften an und können in Ausdrücken verwendet werden. 
