@@ -134,7 +134,7 @@ Die Prioritätstabelle von Reni sieht folgendermassen aus:
 9. Die Vergleichsoperatoren "<", "<=", ">" und ">="
 10. Die "Strichoperationen" Plus und Minus
 11. Die "Punktoperationen" Mal, Geteilt-Durch und Modulo
-12. Die Verkettungsoperatoren "<<" und "<<:=" sowie die Instanzoperatoren ">>" und "_A_T_"
+12. Die Verkettungsoperatoren "<<" und "<<:=" sowie die Instanzoperatoren ">>" und "\_A\_T\_"
 14. Alles andere
 
 Hier sind jetzt auch schon Operatoren enthalten, die später behandelt werden. 
