@@ -94,14 +94,14 @@ With the brackets, we are not restricted to one kind. As per the example, round 
 
     AllPresidents :
 	{
-	    [0, (Surname: "Johnson", Name: {"Lyndon", "Baines"} Start: 1963)];
+	    [0, (Surname: "Johnson", Name: {"Lyndon", "Baines"}, Start: 1963)];
 	    [1, (Surname: "Nixon", Name: "Richard", Start: 1969)];
 	    [2, (Surname: "Ford", Name: "Gerald", Start: 1974)];
 	    [3, (Surname: "Carter", Name: "Jimmy", Start: 1977)];
 	    [4, (Surname: "Reagan", Name: "Ronald", Start: 1981)];
-	    [5, (Surname: "Bush", Name: {"George", "H. W."} Start: 1989)];
+	    [5, (Surname: "Bush", Name: {"George", "H. W."}, Start: 1989)];
 	    [6, (Surname: "Clinton", Name: "Bill", Start: 1993)];
-	    [7, (Surname: "Bush", Name: {"George", "W."} Start: 2001)]
+	    [7, (Surname: "Bush", Name: {"George", "W."}, Start: 2001)]
 	    [8, (Surname: "Obama", Name: "Barack" Start: 2009)]
 	}
 
