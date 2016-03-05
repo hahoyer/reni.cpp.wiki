@@ -1,1 +1,0 @@
-Translated from German by [www.guydollman.com](www.guydollman.com)
