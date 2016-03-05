@@ -1,3 +1,5 @@
+Translation from German by [www.guydollman.com](www.guydollman.com)
+***
 ## 1. "Hello world"
 
 Reni's simplest elements are **whole numbers**. There's not much to explain here: Rows of the numerals 0-9, possibly preceded by a minus symbol (-).
