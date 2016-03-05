@@ -90,16 +90,17 @@ In order for it to be unequivocal, brackets need to be used. After these instruc
 
 With the brackets, we are not restricted to one kind. As per the example, round brackets can be used, but also square ([) (]) or curly ones ({) (}).  As with the list dividing symbols semicolon and comma, it is irrelevant which brackets are used. They just need to be used consistently. This can help when things become more complex: 
 
-    AlleKanzler :
-    {
-    	[0, (Name: "Adenauer", Vorname: "Konrad", Start: 1949)];
-	    [1, (Name: "Ehrhard", Vorname: "Ludwig", Start: 1963)];
-	    [2, (Name: "Kiesinger", Vorname: {"Kurt", "Georg"}, Start: 1966)];
-	    [3, (Name: "Brandt", Vorname: "Willy", Start: 1969)];
-	    [4, (Name: "Schmidt", Vorname: "Helmut", Start: 1974)];
-	    [5, (Name: "Kohl", Vorname: "Helmut", Start: 1982)];
-	    [6, (Name: "Schröder", Vorname: "Gerhard", Start: 1998)];
-	    [7, (Name: "Merkel", Vorname: "Angela", Start: 2005)]
+    AllPresidents :
+	{
+	    [0, (Surname: "Johnson", Name: {"Lyndon", "Baines"} Start: 1963)];
+	    [1, (Surname: "Nixon", Name: "Richard", Start: 1969)];
+	    [2, (Surname: "Ford", Name: "Gerald", Start: 1974)];
+	    [3, (Surname: "Carter", Name: "Jimmy", Start: 1977)];
+	    [4, (Surname: "Reagan", Name: "Ronald", Start: 1981)];
+	    [5, (Surname: "Bush", Name: {"George", "H. W."} Start: 1989)];
+	    [6, (Surname: "Clinton", Name: "Bill", Start: 1993)];
+	    [7, (Surname: "Bush", Name: {"George", "W."} Start: 2001)]
+	    [8, (Surname: "Obama", Name: "Barack" Start: 2009)]
 	}
 
 ## 4. Expressions
@@ -110,7 +111,7 @@ For numbers, there are calculating operations plus (+), minus (-), times (*), di
 
 In addition, there are the comparative operations less than (<), greater than (>), equal to (=), less than or equal to (<=), greater than or equal to (>=) and not equal to (<>). These produce a Boolean value that can be either "true" or "false". 
 
-For lists, there is the deliberately ugly operator "_A_T_" with which individual elements in the list can be accessed. For example, AlleKanzler `_A_T_ 2 _A_T_ 1` Name produces the result "Kiesinger". One could have written AlleKanzler `_A_T_ 2 _A_T_ 1 _A_T_ 0` (even worse).
+For lists, there is the deliberately ugly operator "_A_T_" with which individual elements in the list can be accessed. For example, AllPresidents `_A_T_ 2 _A_T_ 1 Name` produces the result "Ford". One could have written AllPresidents `_A_T_ 2 _A_T_ 1 _A_T_ 0` (even worse).
 
 *Comment: The "At" operator is normally not available. So that the example actually works, access rights need to be extended. We explain how this works later.* 
 
@@ -152,8 +153,8 @@ Here, some operators are listed that are first explained later.
 
 For real programs, **functions** are necessary. These provide regulations and can be used in expressions. To define a function, the lambda symbol "/\" and possibly the argument symbol "^" are used. Here is a simple example: 
 
-    EinsDazu : /\ ^ + 1;
-    EinsDazu(15) dump_print
+    AddOne : /\ ^ + 1;
+    AddOne(15) dump_print
 
 `16` is produced. 
 
