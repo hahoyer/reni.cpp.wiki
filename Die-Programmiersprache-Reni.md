@@ -105,7 +105,7 @@ Für Zahlen gibt es die Rechenoperationen Plus (+), Minus (-), Mal (*), Geteilt-
 
 Ausserdem gibt es die Vergleichsoperatoren Kleiner (<), Größer (>), Gleich (=), Kleiner-Gleich (<=), Größer-Gleich (>=) und Ungleich (<>). Diese ergeben einen booleschen Wert, der "true" oder "false" sein kann.
 
-Für Listen gibt es den absichtlich häßlichen Operator "\_A\_T_", mit dem man auf einzelne Elemente der Liste zugreifen kann. Das wird benötigt, wenn man auf Elemente ohne Synonym zugreifen muß. Zum Beispiel ergibt `AlleKanzler _A_T_ 2 _A_T_ 1 Name` das Ergebnis "Kiesinger". Man hätte auch - noch schlimmer - `AlleKanzler _A_T_ 2 _A_T_ 1 _A_T_ 0` schreiben können.
+Für Listen gibt es den absichtlich häßlichen Operator "\_A\_T\_", mit dem man auf einzelne Elemente der Liste zugreifen kann. Das wird benötigt, wenn man auf Elemente ohne Synonym zugreifen muß. Zum Beispiel ergibt `AlleKanzler _A_T_ 2 _A_T_ 1 Name` das Ergebnis "Kiesinger". Man hätte auch - noch schlimmer - `AlleKanzler _A_T_ 2 _A_T_ 1 _A_T_ 0` schreiben können.
 
 *Bemerkung: Der At-Operator ist normalerweise nicht freigeschaltet. Damit das Beispiel tatsächlich funktioniert, müßten noch Zugriffsrechte erweitert werden. Wie das funktioniert, wird später erklärt.*
 
@@ -126,7 +126,7 @@ Die Prioritätstabelle von Reni sieht folgendermassen aus:
 1. Listentrennzeichen Punkt
 2. Listentrennzeichen Semikolon
 3. Listentrennzeichen Komma
-4. Die Lambda-Symbole "/\", "/!\" und "/\/\"
+4. Die Lambda-Symbole "/\\", "/\!\\" und "/\\/\\"
 5. Das Ausrufezeichen
 6. then und else
 7. Der Wertänderungsoperator ":="
@@ -141,10 +141,10 @@ Hier sind jetzt auch schon Operatoren enthalten, die später behandelt werden.
 
 
     
-## 5. Funktionen ##
+## 6. Funktionen ##
 
 Für richtige Programme unumgänglich sind **Funktionen**. Sie geben Vorschriften an und können in Ausdrücken verwendet werden. 
-Um eine Funktion zu definieren, werden das Lambda-Symbol "/\" und eventuell das Argumentsymbol "^" verwendet. Hier ein einfaches Beispiel:
+Um eine Funktion zu definieren, werden das Lambda-Symbol "/\\" und eventuell das Argumentsymbol "^" verwendet. Hier ein einfaches Beispiel:
     
     EinsDazu : /\ ^ + 1;
     EinsDazu(15) dump_print

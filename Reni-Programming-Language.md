@@ -1,6 +1,6 @@
 Translation from German by [www.guydollman.com](www.guydollman.com)
 ***
-## 1. "Hello world"
+## 1. "Hello world" ##
 
 Reni's simplest elements are **whole numbers**. There's not much to explain here: Rows of the numerals 0-9, possibly preceded by a minus symbol (-).
 
@@ -37,7 +37,7 @@ This first, small program will write 42 in the console.
 `"Hello world" dump_print`  
 This is the widely-known hello world program in "Reni".
 
-## 2. Assigning names
+## 2. Assigning names ##
 
 In programming, it is important to give things names, as follows:
 
@@ -65,7 +65,7 @@ For both kinds of name the following needs to be noted:
 1. In specific situations, some names have a predefined meaning. One example is dump_print, as mentioned previously.  
 1. Some names are reserved. Examples follow. 
 
-## 3. And, and, and…
+## 3. And, and, and… ##
 
 Programs that only consist of one line are mostly not very sensical. For this reason, things are written after each other, as follows. 
 
@@ -105,7 +105,7 @@ With the brackets, we are not restricted to one kind. As per the example, round 
 	    [8, (Surname: "Obama", Name: "Barack" Start: 2009)]
 	}
 
-## 4. Expressions
+## 4. Expressions ##
 
 Instead of numbers of strings of characters, complicated expressions can be used. There are a lot of predefined operations that can be used for this. Later we will also find out how to define new operations. 
 
@@ -113,7 +113,7 @@ For numbers, there are calculating operations plus (+), minus (-), times (*), di
 
 In addition, there are the comparative operations less than (<), greater than (>), equal to (=), less than or equal to (<=), greater than or equal to (>=) and not equal to (<>). These produce a Boolean value that can be either "true" or "false". 
 
-For lists, there is the deliberately ugly operator "_A_T_" with which individual elements in the list can be accessed. For example, AllPresidents `_A_T_ 2 _A_T_ 1 Name` produces the result "Ford". One could have written AllPresidents `_A_T_ 2 _A_T_ 1 _A_T_ 0` (even worse).
+For lists, there is the deliberately ugly operator "\_A\_T\_" with which individual elements in the list can be accessed. For example, AllPresidents `_A_T_ 2 _A_T_ 1 Name` produces the result "Ford". One could have written AllPresidents `_A_T_ 2 _A_T_ 1 _A_T_ 0` (even worse).
 
 *Comment: The "At" operator is normally not available. So that the example actually works, access rights need to be extended. We explain how this works later.* 
 
@@ -127,7 +127,7 @@ Example:
 
 `(157, 20, (177, 137), false))` is produced.
 
-## 5. Bracketing
+## 5. Bracketing ##
 
  
 
@@ -136,7 +136,7 @@ If 3+4\*5 is written, it is clear that first 4\*5 is calculated and then 3 is ad
 1. List dividing symbol dot
 1. List dividing symbol semicolon 
 1. List dividing symbol comma 4
-1. Lambda symbols "/\", "/!\" and "/\/\"
+1. Lambda symbols "/\\", "/\!\\" and "/\\/\\"
 1. Exclamation mark
 1. then and else
 1. The value change operator ":="
@@ -144,16 +144,14 @@ If 3+4\*5 is written, it is clear that first 4\*5 is calculated and then 3 is ad
 1. Comparative operators "<", "<=", ">" und ">="
 1. “Dash operations" plus and minus
 1. "Point operations" times, divided by, and modulo 
-1. Chain operators "<<" and "<<:=" as well as instance operators ">>" and "_A_T_"
+1. Chain operators "<<" and "<<:=" as well as instance operators ">>" and "\_A\_T\_"
 1. All others 
 
 Here, some operators are listed that are first explained later. 
 
- 
+## 6. Functions ##
 
-## 5. Functions
-
-For real programs, **functions** are necessary. These provide regulations and can be used in expressions. To define a function, the lambda symbol "/\" and possibly the argument symbol "^" are used. Here is a simple example: 
+For real programs, **functions** are necessary. These provide regulations and can be used in expressions. To define a function, the lambda symbol "/\\" and possibly the argument symbol "^" are used. Here is a simple example: 
 
     AddOne : /\ ^ + 1;
     AddOne(15) dump_print
