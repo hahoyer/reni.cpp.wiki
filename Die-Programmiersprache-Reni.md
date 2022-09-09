@@ -1,4 +1,4 @@
-# 1. "Hello world" 
+# "Hello world" 
 Die einfachsten Elemente von "Reni" sind **ganze Zahlen**. Da gibt es nicht viel zu sagen: Folgen von Ziffern 0-9, eventuell mit einem vorangestellten Minuszeichen (-).
 
 Ein wenig komplexere Elemente sind **Zeichenketten**. Das sind irgendwelche Zeichen, die von einfachen (') oder doppelten (") Anführungsstrichen begrenzt sind.
@@ -31,7 +31,7 @@ Dieses erste kleine Programm wird eine 42 in die Console oder so schreiben.
    `"Hello world" dump_print`  
 Das ist das allseits berühmte Hello-World-Programm in "Reni".  
 
-## 2. Namensgebung
+# Namensgebung
 Beim Programmieren ist es wichtig, Dingen einen Namen zu geben. Das geht so:
 
     x: 157
@@ -58,7 +58,7 @@ Für beide Arten von Namen ist noch folgendes zu beachten:
 1. Manche Namen haben in bestimmten Situation eine vordefinierte Bedeutung. Ein Beispiel ist das bereits beschriebene dump_print. 
 4. Manche Namen sind reserviert. Beispiele folgen.
 
-## 3. Und und und...##
+# Und und und...##
 
 Programme, die aus nur einer Zeile bestehen, sind zumeist nicht sehr sinnvoll. Deshalb kann man auch mehrere Sachen hintereinamder schreiben. Das geht so:
 
@@ -99,7 +99,7 @@ Auch bei den Klammern ist man nicht auf eine Sorte festgelegt. Man kann, wie im 
     	[8, (Name: "Scholz", Vorname:  "Olaf", Start: 2021)];
     }
 
-## 4. Ausdrücke ##
+# Ausdrücke
 Statt Zahlen oder Zeichenketten kann man auch kompliziertere Ausdrücke benutzen. Es gibt eine Menge vordefinierter Operationen, die dafür verwendet werden könnten. Später werden wir noch sehen, wie man auch selbst neue Operationen definieren kann.
 
 Für Zahlen gibt es die Rechenoperationen Plus (+), Minus (-), Mal (*), Geteilt-durch (/) und Modulo (\\). Diese Operationen ergeben wieder eine Zahl. 
@@ -143,7 +143,7 @@ Hier sind jetzt auch schon Operatoren enthalten, die später behandelt werden.
 
 # Funktionen
     
-## 6. Funktionen ##
+## Einfache Funtionen
 
 Für richtige Programme unumgänglich sind **Funktionen**. Sie geben Vorschriften an und können in Ausdrücken verwendet werden. 
 Um eine Funktion zu definieren, werden das Lambda-Symbol "/\\" und eventuell das Argumentsymbol "^" verwendet. Hier ein einfaches Beispiel:
@@ -165,7 +165,7 @@ Beispiel:
     
 Es wird wieder `(157, 20, (177, 137), false))` ausgegeben.
 
-## 7. Funktionen, die wie Variablen aussehen ##
+## Funktionen, die wie Variablen aussehen
 
 Betrachten wir eine spezielle Klasse von Funktionen: Solche, die keinen Parameter verwenden.
 
@@ -224,7 +224,7 @@ Bemerkung 1: Die Möglichkeit, einen Setter zu deklarieren gibt es nicht nur fü
 
 Bemerkung 2: Eine Benutzung von new_value in einem Getter oder einer gewöhnlichen Funktion liefert einen Fehler.
 
-## 8. Funktionen mit mehr als einem Parameter ##
+## Funktionen mit mehr als einem Parameter
 
 Betrachten wir das folgende Beispiel: 
 
