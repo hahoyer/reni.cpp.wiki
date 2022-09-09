@@ -124,20 +124,20 @@ Wenn man 3+4\*5 hinschreibt, so ist klar, dass man zuerst  4\*5 rechnet und das 
 Prioritäten und Klammern werden auch in Reni verwendet, um aus einem "Haufen" von Namen und Symbolen ein strukturiertes Programm zu machen. 
 Die Prioritätstabelle von Reni sieht folgendermassen aus:
 
-1. Listentrennzeichen Punkt
-2. Listentrennzeichen Semikolon
-3. Listentrennzeichen Komma
-4. Der Doppelpunkt
-5. Die Lambda-Symbole "@", "@!" und "@@"
-6. Das Ausrufezeichen
-7. then und else
-8. Der Wertänderungsoperator ":="
-9. Die Vergleichsoperatoren "=" und "<>"
-10. Die Vergleichsoperatoren "<", "<=", ">" und ">="
-11. Die "Strichoperationen" Plus und Minus
-11. Die "Punktoperationen" Mal, Geteilt-Durch und Modulo
-13. Die Verkettungsoperatoren "<<" und "<<:=" sowie die Instanzoperatoren ">>" und "\_A\_T\_"
-14. Alles andere
+1. 1. Listentrennzeichen Punkt
+1. 2. Listentrennzeichen Semikolon
+1. 3. Listentrennzeichen Komma
+1. 4. Der Doppelpunkt
+1. 5. Die Lambda-Symbole "@", "@!" und "@@"
+1. 6. Das Ausrufezeichen
+1. 7. then und else
+1. 8. Der Wertänderungsoperator ":="
+1. 9. Die Vergleichsoperatoren "=" und "<>"
+1. 10. Die Vergleichsoperatoren "<", "<=", ">" und ">="
+1. 11. Die "Strichoperationen" Plus und Minus
+1. 11. Die "Punktoperationen" Mal, Geteilt-Durch und Modulo
+1. 13. Die Verkettungsoperatoren "<<" und "<<:=" sowie die Instanzoperatoren ">>" und "\_A\_T\_"
+1. 14. Alles andere
 
 Hier sind jetzt auch schon Operatoren enthalten, die später behandelt werden. 
 
@@ -252,6 +252,40 @@ Mit Hilfe des hässlichen At-Operators kann man auch Funktionen schreiben, die s
     Sum(2,3) dump_print
 
 Naja, also mir gefällt das nicht...
+
+Vielleicht schreibt man dann besser so:
+
+    Sum: @ 
+    ( 
+      x: ^ _A_T_ 0;
+      y: ^ _A_T_ 1;
+      return: x+y
+    ) return;
+    Sum(2,3) dump_print
+
+Hier sieht man auch mal ein Beispiel für einen Block von Anweisungen mit einem Returnwert. 
+Der Block mit den drei Deklarationen liefert den Wert (x:2, y:3, return:5). Das return nach der Klammer pickt sich daraus die 5 und das wird das Ergebnis des Funktionsaufrufes. 
+Man beachte, dass die Variable return auch Weihnachtsmann heißen könnte (Aber return sagt natürlich besser aus, was sie tut.):  
+
+    Sum: @ 
+    ( 
+      x: ^ _A_T_ 0;
+      y: ^ _A_T_ 1;
+      Weihnachtsmann: x+y
+    ) Weihnachtsmann;
+    Sum(2,3) dump_print
+
+Auch für einen solchen Fall kann man noch eine Parametervalidierung anfügen.
+
+Wichtig ist auch, dass die Reihenfolge der drei Deklarationen keine Rolle spielt. Der Compiler macht das schon. Nur bei Seiteneffekten müsste man aufpassen, die gibt's aber hier nicht. 
+
+Wie das mit Seiteneffekten genau funktioniert und was dabei zu beachten ist, wird auch später erklärt.
+
+Zyklische Referenzen gehen auch nicht. Da kommt eine Fehlermeldung.
+
+
+
+
 
 
 
