@@ -1,4 +1,4 @@
-1. # "Hello world" 
+# "Hello world" 
 Die einfachsten Elemente von "Reni" sind **ganze Zahlen**. Da gibt es nicht viel zu sagen: Folgen von Ziffern 0-9, eventuell mit einem vorangestellten Minuszeichen (-).
 
 Ein wenig komplexere Elemente sind **Zeichenketten**. Das sind irgendwelche Zeichen, die von einfachen (') oder doppelten (") Anführungsstrichen begrenzt sind.
@@ -31,7 +31,7 @@ Dieses erste kleine Programm wird eine 42 in die Console oder so schreiben.
    `"Hello world" dump_print`  
 Das ist das allseits berühmte Hello-World-Programm in "Reni".  
 
-1. # Namensgebung
+# Namensgebung
 Beim Programmieren ist es wichtig, Dingen einen Namen zu geben. Das geht so:
 
     x: 157
@@ -58,7 +58,7 @@ Für beide Arten von Namen ist noch folgendes zu beachten:
 1. Manche Namen haben in bestimmten Situation eine vordefinierte Bedeutung. Ein Beispiel ist das bereits beschriebene dump_print. 
 4. Manche Namen sind reserviert. Beispiele folgen.
 
-# 1. Und und und...
+# Und und und...
 
 Programme, die aus nur einer Zeile bestehen, sind zumeist nicht sehr sinnvoll. Deshalb kann man auch mehrere Sachen hintereinamder schreiben. Das geht so:
 
@@ -99,7 +99,7 @@ Auch bei den Klammern ist man nicht auf eine Sorte festgelegt. Man kann, wie im 
     	[8, (Name: "Scholz", Vorname:  "Olaf", Start: 2021)];
     }
 
-# 1. Ausdrücke
+# Ausdrücke
 Statt Zahlen oder Zeichenketten kann man auch kompliziertere Ausdrücke benutzen. Es gibt eine Menge vordefinierter Operationen, die dafür verwendet werden könnten. Später werden wir noch sehen, wie man auch selbst neue Operationen definieren kann.
 
 Für Zahlen gibt es die Rechenoperationen Plus (+), Minus (-), Mal (*), Geteilt-durch (/) und Modulo (\\). Diese Operationen ergeben wieder eine Zahl. 
@@ -119,7 +119,7 @@ Beispiel:
     (x, y, z, b) dump_print
     
 Es wird `(157, 20, (177, 137), false))` ausgegeben.
-## 1. Klammerung
+## Klammerung
 Wenn man 3+4\*5 hinschreibt, so ist klar, dass man zuerst  4\*5 rechnet und das Ergebnis zu 3 addiert. Das ist so, weil die Priorität der Operation "Mal" höher ist als die Priorität der Operation "Plus". Möchte man es anders, so muss man Klammern verwenden: (3+4)\*5. Jetzt wird zuerst 3+4 gerechnet und das Ergebnis mit 5 multipliziert.
 Prioritäten und Klammern werden auch in Reni verwendet, um aus einem "Haufen" von Namen und Symbolen ein strukturiertes Programm zu machen. 
 Die Prioritätstabelle von Reni sieht folgendermassen aus:
@@ -141,19 +141,19 @@ Die Prioritätstabelle von Reni sieht folgendermassen aus:
 
 Hier sind jetzt auch schon Operatoren enthalten, die später behandelt werden. 
 
-# 1. Funktionen
+# Funktionen
     
-## 1. Einfache Funtionen
+## Einfache Funktionen
 
 Für richtige Programme unumgänglich sind **Funktionen**. Sie geben Vorschriften an und können in Ausdrücken verwendet werden. 
-Um eine Funktion zu definieren, werden das Lambda-Symbol "/\\" und eventuell das Argumentsymbol "^" verwendet. Hier ein einfaches Beispiel:
+Um eine Funktion zu definieren, werden das Lambda-Symbol "@" und eventuell das Argumentsymbol "^" verwendet. Hier ein einfaches Beispiel:
     
     EinsDazu : @ ^ + 1;
     EinsDazu(15) dump_print
     
 Es wird `16` ausgegeben.
 
-Funktionen können, wie andere Ausdrücke auch an so ziemlich allen Stellen verwendet werden. 
+Funktionen können, wie andere Ausdrücke auch an so ziemlich allen Stellen deklariert und verwendet werden. 
 
 Beispiel:
     
@@ -165,7 +165,7 @@ Beispiel:
     
 Es wird wieder `(157, 20, (177, 137), false))` ausgegeben.
 
-## 1. Funktionen, die wie Variablen aussehen
+## Funktionen, die wie Variablen aussehen
 
 Betrachten wir eine spezielle Klasse von Funktionen: Solche, die keinen Parameter verwenden.
 
@@ -175,7 +175,7 @@ Beispiel:
     y : @ x * 3;
     y() dump_print
 
-(Es wird 30 ausgegeben.)
+(Es wird `30` ausgegeben.)
 
 Im Beispiel ist y so eine Funktion. In Reni kann man die Funktion nun so vereinbaren, dass die Klammern weggelassen werden können, also eigentlich weggelassen werden müssen:
 
@@ -185,7 +185,7 @@ Beispiel:
     y : @! x + 3;
     y dump_print
 
-(Es wird 13 ausgegeben.)
+(Es wird `13` ausgegeben.)
 
 Man beachte, dass das Lambdasymbol nun @! ist und nicht nur @.
 
@@ -201,7 +201,7 @@ Beispiel:
     y := 2;
     (x, y) dump_print;
 
-(Es wird (1, 2) ausgegeben.)
+(Es wird `(1, 2)` ausgegeben.)
 
 Die Wertzuweisung (y:=2) wird in einen besonderen Funktionsaufruf verwandelt, bei dem das Argumentsymbol (^) nicht definiert ist, aber statt dessen ein anderes Symbol ins Spiel kommt: new_value. Es enthält den Wert, der auf der rechten Seite der Wertzuweisung steht. Damit wird der Ausdruck, der vor dem Lambdasymbol steht ausgeführt. 
 
@@ -224,16 +224,16 @@ Bemerkung 1: Die Möglichkeit, einen Setter zu deklarieren gibt es nicht nur fü
 
 Bemerkung 2: Eine Benutzung von new_value in einem Getter oder einer gewöhnlichen Funktion liefert einen Fehler.
 
-## 1. Funktionen mit mehr als einem Parameter
+## Funktionen mit mehr als einem Parameter
 
 Betrachten wir das folgende Beispiel: 
 
     Sum: @ ^x + ^y
     Sum(x:2,y:3) dump_print
 
-Es wird 5 ausgegeben. 
+Es wird `5` ausgegeben. 
 
-Das Argumentsymbol repräsentiert im Beispielaufruf den Wert (x:2; y:3). In der Funktion Sum werden das x und das y des Argumentes addiert.
+Das Argumentsymbol repräsentiert im Beispielaufruf den Wert `(x:2; y:3)`. In der Funktion Sum werden das x und das y des Argumentes addiert.
 
 Zusätzliche Argumentfelder werden ignoriert. Würde man folgendes schreiben: 
 
@@ -264,7 +264,7 @@ Vielleicht schreibt man dann besser so:
     Sum(2,3) dump_print
 
 Hier sieht man auch mal ein Beispiel für einen Block von Anweisungen mit einem Returnwert. 
-Der Block mit den drei Deklarationen liefert den Wert (x:2, y:3, return:5). Das return nach der Klammer pickt sich daraus die 5 und das wird das Ergebnis des Funktionsaufrufes. 
+Der Block mit den drei Deklarationen liefert den Wert `(x:2, y:3, return:5)`. Das return nach der Klammer pickt sich daraus die 5 und das wird das Ergebnis des Funktionsaufrufes. 
 Man beachte, dass die Variable return auch Weihnachtsmann heißen könnte (Aber return sagt natürlich besser aus, was sie tut.):  
 
     Sum: @ 
@@ -275,13 +275,13 @@ Man beachte, dass die Variable return auch Weihnachtsmann heißen könnte (Aber 
     ) Weihnachtsmann;
     Sum(2,3) dump_print
 
-Auch für einen solchen Fall kann man noch eine Parametervalidierung anfügen.
+Auch für einen solchen Fall kann (und sollte) man noch eine Parametervalidierung anfügen.
 
 Wichtig ist auch, dass die Reihenfolge der drei Deklarationen keine Rolle spielt. Der Compiler macht das schon. Nur bei Seiteneffekten müsste man aufpassen, die gibt's aber hier nicht. 
 
 Wie das mit Seiteneffekten genau funktioniert und was dabei zu beachten ist, wird auch später erklärt.
 
-Zyklische Referenzen gehen auch nicht. Da kommt eine Fehlermeldung.
+Bei zyklischen Referenzen kommt eine Fehlermeldung.
 
 
 
