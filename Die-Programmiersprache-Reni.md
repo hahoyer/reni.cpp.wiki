@@ -163,3 +163,60 @@ Beispiel:
     (x, y, z(x), b) dump_print
     
 Es wird wieder `(157, 20, (177, 137), false))` ausgegeben.
+
+## 6. Funktionen, die wie Variablen aussehen ##
+
+Betrachten wir eine spezielle Klasse von Funktionen: Solche, die keinen Parameter verwenden.
+
+Beispiel:
+    
+    x : 10;
+    y : @ x * 3;
+    y() dump_print
+
+(Es wird 30 ausgegeben.)
+
+Im Beispiel ist y so eine Funktion. In Reni kann man die Funktion nun so vereinbaren, dass die Klammern weggelassen werden können:
+
+Beispiel:
+    
+    x : 10;
+    y : @! x + 3;
+    y dump_print
+
+(Es wird 13 ausgegeben.)
+
+Man beachte, dass das Lambdasymbol nun @! ist und nicht nur @.
+Bemerkung: In einer solchen Funktion liefert die Verwendung des Argumentsymbols (^) einen Fehler.
+
+Da entsteht natürlich sofort die Frage nach der Möglichkeit, die Property auch zu setzen, also so etwas wie y:=2 zu erlauben. 
+Die Antwort ist: Natürlich geht das! Man muss dann aber spezifizieren, was gemacht werden soll bei y:=2. 
+
+Beispiel:
+    
+    x : 10;
+    y : x:= new_value - 3 @! x + 3;
+    y := 2;
+    (x, y) dump_print;
+
+(Es wird (1, 2) ausgegeben.)
+
+Die Wertzuweisung (y:=2) wird in einen besonderen Funktionsaufruf verwandelt, bei dem das Argumentsymbol (^) nicht definiert ist, aber statt dessen ein anderes Symbol ins Spiel kommt: new_value. Es enthält den Wert, der auf der rechten Seite der Wertzuweisung steht. Eine Property kann also zwei Funktionen  deklarieren, eine zum Setzen des Wertes ("Setter") und eine zum Bestimmen des Wertes ("Getter"). Die erstere notiert man vor dem Lambda-Symbol und die zweite danach.
+Also im Beispiel ist 
+
+    x:= new-value - 3 
+
+der Setter und 
+
+    x + 3
+
+der Getter. Im Beispiel wird das Wert von y auf den Wert von x zurückgeführt. y ist immer um 3 größer als x. Solche Anwendungen für Properties gibt es beim Programmieren zuhauf. 
+
+Bemerkung 1: Die Möglichkeit, einen Setter zu deklarieren gibt es nicht nur für Properties sondern auch für mit dem Symbol @ deklarierte Funktionen. Das ist etwas seltsam und wird vermutlich nicht wirklich oft benötigt. Es gibt aber keinen Grund, es zu verbieten.
+Bemerkung 2: Eine Benutzung von new_value in einem Getter oder einer gewöhnlichen Funktion liefert einen Fehler.
+
+
+
+
+
+Im speziellen Fall das eine Funktion keinen Parameter besitzt, kann man sie auch als eine sogenannte Property deklarieren. 
