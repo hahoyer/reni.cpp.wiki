@@ -210,7 +210,7 @@ Im Beispiel wird da die Variable x auf den Wert new_value-3 gesetzt.
 Eine Property kann also quasi zwei Teilfunktionen deklarieren, eine zum Setzen des Wertes ("Setter") und eine zum Bestimmen des Wertes ("Getter"). Die erstere notiert man vor dem Lambda-Symbol und die zweite danach.
 Also im Beispiel ist 
 
-    x:= new-value - 3 
+    x:= new_value - 3 
 
 der Setter und 
 
@@ -223,3 +223,35 @@ Im Beispiel wird der Wert von y auf den Wert von x zurückgeführt. y ist immer 
 Bemerkung 1: Die Möglichkeit, einen Setter zu deklarieren gibt es nicht nur für Properties sondern auch für mit dem Symbol @ deklarierte Funktionen. Das ist etwas seltsam und wird vermutlich nicht wirklich oft benötigt. Es gibt aber keinen Grund, es zu verbieten.
 
 Bemerkung 2: Eine Benutzung von new_value in einem Getter oder einer gewöhnlichen Funktion liefert einen Fehler.
+
+## 8. Funktionen mit mehr als einem Parameter ##
+
+Betrachten wir das folgende Beispiel: 
+
+    Sum: @ ^x + ^y
+    Sum(x:2,y:3) dump_print
+
+Es wird 5 ausgegeben. 
+
+Das Argumentsymbol repräsentiert im Beispielaufruf den Wert (x:2; y:3). In der Funktion Sum werden das x und das y des Argumentes addiert.
+
+Zusätzliche Argumentfelder werden ignoriert. Würde man folgendes schreiben: 
+
+    Sum: @ ^x + ^y
+    Sum(x:2,y:3,z:123) dump_print
+
+würde dasselbe herauskommen. 
+
+Fehlende Argumentfelder liefern einen Fehler.
+
+Dass das so ist, liegt an der einfachen Art wie Sum definiert ist. Man kann auch eine Parametervalidierung in der Funktion durchführen. Das erfordert aber aber Sprachkomponenten, die in einem späteren Kapitel erklärt werden (Metaprogrammierung).
+
+Mit Hilfe des hässlichen At-Operators kann man auch Funktionen schreiben, die sogenannte Stellungsparameter haben: 
+
+    Sum: @ ^ _A_T_ 0 + ^ _A_T_ 1
+    Sum(2,3) dump_print
+
+Naja, also mir gefällt das nicht...
+
+
+
