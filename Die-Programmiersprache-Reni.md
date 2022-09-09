@@ -176,7 +176,7 @@ Beispiel:
 
 (Es wird 30 ausgegeben.)
 
-Im Beispiel ist y so eine Funktion. In Reni kann man die Funktion nun so vereinbaren, dass die Klammern weggelassen werden können:
+Im Beispiel ist y so eine Funktion. In Reni kann man die Funktion nun so vereinbaren, dass die Klammern weggelassen werden können, also eigentlich weggelassen werden müssen:
 
 Beispiel:
     
