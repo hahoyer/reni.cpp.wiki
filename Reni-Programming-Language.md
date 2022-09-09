@@ -136,7 +136,7 @@ If 3+4\*5 is written, it is clear that first 4\*5 is calculated and then 3 is ad
 1. List dividing symbol dot
 1. List dividing symbol semicolon 
 1. List dividing symbol comma 4
-1. Lambda symbols "/\\", "/\!\\" and "/\\/\\"
+1. Lambda symbols "@", "@!" and "@@"
 1. Exclamation mark
 1. then and else
 1. The value change operator ":="
@@ -153,7 +153,7 @@ Here, some operators are listed that are first explained later.
 
 For real programs, **functions** are necessary. These provide regulations and can be used in expressions. To define a function, the lambda symbol "/\\" and possibly the argument symbol "^" are used. Here is a simple example: 
 
-    AddOne : /\ ^ + 1;
+    AddOne : @ ^ + 1;
     AddOne(15) dump_print
 
 `16` is produced. 
@@ -164,7 +164,7 @@ Example:
 
     x : 157;
     y : x * 3 - 451;
-    z : /\(sum: ^ + y; diff: ^ - y);
+    z : @(sum: ^ + y; diff: ^ - y);
     b : z(x) sum < z(x) diff;
     (x, y, z(x), b) dump_print
 
