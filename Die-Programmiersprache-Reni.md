@@ -187,12 +187,12 @@ Beispiel:
 
 (Es wird `13` ausgegeben.)
 
-Man beachte, dass das Lambdasymbol nun @! ist und nicht nur @.
+Man beachte, dass das Lambdasymbol nun `@!` ist und nicht nur `@`.
 
-Bemerkung: In einer solchen Funktion liefert die Verwendung des Argumentsymbols (^) einen Fehler.
+Bemerkung: In einer solchen Funktion liefert die Verwendung des Argumentsymbols (`^`) einen Fehler.
 
-Da entsteht natürlich sofort die Frage nach der Möglichkeit, die Property auch zu setzen, also so etwas wie y:=2 zu erlauben. 
-Die Antwort ist: Natürlich geht das! Man muss dann aber spezifizieren, was gemacht werden soll bei y:=2. 
+Da entsteht natürlich sofort die Frage nach der Möglichkeit, die Property auch zu setzen, also so etwas wie `y:=2` zu erlauben. 
+Die Antwort ist: Natürlich geht das! Man muss dann aber spezifizieren, was gemacht werden soll bei `y:=2`. 
 
 Beispiel:
     
@@ -203,7 +203,7 @@ Beispiel:
 
 (Es wird `(1, 2)` ausgegeben.)
 
-Die Wertzuweisung (`y:=2`) wird in einen besonderen Funktionsaufruf verwandelt, bei dem das Argumentsymbol (`^`) nicht definiert ist, aber statt dessen ein anderes Symbol ins Spiel kommt: `new_value`. Es enthält den Wert, der auf der rechten Seite der Wertzuweisung steht. Damit wird der Ausdruck, der vor dem Lambdasymbol steht ausgeführt. 
+Die Wertzuweisung (`y:=2`) wird in einen besonderen Funktionsaufruf verwandelt, bei dem das Argumentsymbol (`^`) nicht definiert ist, aber statt dessen ein anderes Symbol ins Spiel kommt: `new_value`. Es enthält den Wert, der auf der rechten Seite der Wertzuweisung steht. Damit wird der Ausdruck, der vor dem Lambdasymbol steht, ausgeführt. 
 
 Im Beispiel wird da die Variable `x` auf den Wert `new_value-3` gesetzt. 
 
@@ -218,11 +218,11 @@ der Setter und
 
 der Getter. 
 
-Im Beispiel wird der Wert von y auf den Wert von x zurückgeführt. y ist immer um 3 größer als x. Das Beispiel mag in seiner Einfachkeit nicht sehr sinnvoll aussehen, aber derartige Anwendungen für Properties - wenngleich etwas komplizierter - gibt es beim Programmieren zuhauf. 
+Im Beispiel wird der Wert von `y` auf den Wert von `x` zurückgeführt. `y` ist immer um 3 größer als `x`. Das Beispiel mag in seiner Einfachkeit nicht sehr sinnvoll aussehen, aber derartige Anwendungen für Properties - wenngleich etwas komplizierter - gibt es beim Programmieren zuhauf. 
 
-Bemerkung 1: Die Möglichkeit, einen Setter zu deklarieren gibt es nicht nur für Properties sondern auch für mit dem Symbol @ deklarierte Funktionen. Das ist etwas seltsam und wird vermutlich nicht wirklich oft benötigt. Es gibt aber keinen Grund, es zu verbieten.
+Bemerkung 1: Die Möglichkeit, einen Setter zu deklarieren gibt es nicht nur für Properties sondern auch für mit dem Symbol `@` deklarierten Funktionen. Das ist etwas seltsam und wird vermutlich nicht wirklich oft benötigt. Es gibt aber keinen Grund, es zu verbieten.
 
-Bemerkung 2: Eine Benutzung von new_value in einem Getter oder einer gewöhnlichen Funktion liefert einen Fehler.
+Bemerkung 2: Eine Benutzung von `new_value` in einem Getter oder einer gewöhnlichen Funktion liefert einen Fehler.
 
 Bemerkung 3: Es ist auch möglich, nur den Setter zu spezifizieren. Dann kann man auf die Funktion oder Property nur mit dem Setter zugreifen.
 (leicht perverses) Beispiel:
@@ -232,7 +232,7 @@ Bemerkung 3: Es ist auch möglich, nur den Setter zu spezifizieren. Dann kann ma
     
 (Es wird `(Value at , 23,  will be , 42)` ausgegeben.)
 
-## Funktionen mit mehr als einem Parameter
+## Kompliziertere Funktionen
 
 Betrachten wir das folgende Beispiel: 
 
@@ -241,7 +241,7 @@ Betrachten wir das folgende Beispiel:
 
 Es wird `5` ausgegeben. 
 
-Das Argumentsymbol repräsentiert im Beispielaufruf den Wert `(x:2; y:3)`. In der Funktion Sum werden das x und das y des Argumentes addiert.
+Das Argumentsymbol repräsentiert im Beispielaufruf den Wert `(x:2; y:3)`. In der Funktion Sum werden das `x` und das `y` des Argumentes addiert.
 
 Zusätzliche Argumentfelder werden ignoriert. Würde man folgendes schreiben: 
 
