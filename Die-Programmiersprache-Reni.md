@@ -1,4 +1,4 @@
-# 1. "Hello world" 
+1. # "Hello world" 
 Die einfachsten Elemente von "Reni" sind **ganze Zahlen**. Da gibt es nicht viel zu sagen: Folgen von Ziffern 0-9, eventuell mit einem vorangestellten Minuszeichen (-).
 
 Ein wenig komplexere Elemente sind **Zeichenketten**. Das sind irgendwelche Zeichen, die von einfachen (') oder doppelten (") Anführungsstrichen begrenzt sind.
@@ -31,7 +31,7 @@ Dieses erste kleine Programm wird eine 42 in die Console oder so schreiben.
    `"Hello world" dump_print`  
 Das ist das allseits berühmte Hello-World-Programm in "Reni".  
 
-# 1. Namensgebung
+1. # Namensgebung
 Beim Programmieren ist es wichtig, Dingen einen Namen zu geben. Das geht so:
 
     x: 157
