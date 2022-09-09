@@ -126,7 +126,7 @@ Die Prioritätstabelle von Reni sieht folgendermassen aus:
 1. Listentrennzeichen Punkt
 2. Listentrennzeichen Semikolon
 3. Listentrennzeichen Komma
-4. Die Lambda-Symbole "/\\", "/\!\\" und "/\\/\\"
+4. Die Lambda-Symbole "@", "@!" und "@@"
 5. Das Ausrufezeichen
 6. then und else
 7. Der Wertänderungsoperator ":="
@@ -146,7 +146,7 @@ Hier sind jetzt auch schon Operatoren enthalten, die später behandelt werden.
 Für richtige Programme unumgänglich sind **Funktionen**. Sie geben Vorschriften an und können in Ausdrücken verwendet werden. 
 Um eine Funktion zu definieren, werden das Lambda-Symbol "/\\" und eventuell das Argumentsymbol "^" verwendet. Hier ein einfaches Beispiel:
     
-    EinsDazu : /\ ^ + 1;
+    EinsDazu : @ ^ + 1;
     EinsDazu(15) dump_print
     
 Es wird `16` ausgegeben.
@@ -157,7 +157,7 @@ Beispiel:
     
     x : 157;
     y : x * 3 - 451;
-    z : /\(sum: ^ + y; diff: ^ - y);
+    z : @(sum: ^ + y; diff: ^ - y);
     b : z(x) sum < z(x) diff;
     (x, y, z(x), b) dump_print
     
