@@ -95,7 +95,8 @@ Auch bei den Klammern ist man nicht auf eine Sorte festgelegt. Man kann, wie im 
     	[4, (Name: "Schmidt", Vorname: "Helmut", Start: 1974)];
     	[5, (Name: "Kohl", Vorname: "Helmut", Start: 1982)];
     	[6, (Name: "Schröder", Vorname: "Gerhard", Start: 1998)];
-    	[7, (Name: "Merkel", Vorname: "Angela", Start: 2005)]
+    	[7, (Name: "Merkel", Vorname: "Angela", Start: 2005)];
+        [8, (Name: "Scholz", Vorname:  "Olaf", Start: 2021)];
     }
 
 ## 4. Ausdrücke ##
