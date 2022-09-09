@@ -177,7 +177,7 @@ Beispiel:
 
 (Es wird `30` ausgegeben.)
 
-Im Beispiel ist y so eine Funktion. In Reni kann man die Funktion nun so vereinbaren, dass die Klammern weggelassen werden können, also eigentlich weggelassen werden müssen:
+Im Beispiel ist y so eine Funktion. In Reni kann man die Funktion nun so vereinbaren, dass die Klammern weggelassen werden können, also eigentlich weggelassen werden müssen. Das nennt man dann **Property**:
 
 Beispiel:
     
@@ -203,9 +203,9 @@ Beispiel:
 
 (Es wird `(1, 2)` ausgegeben.)
 
-Die Wertzuweisung (y:=2) wird in einen besonderen Funktionsaufruf verwandelt, bei dem das Argumentsymbol (^) nicht definiert ist, aber statt dessen ein anderes Symbol ins Spiel kommt: new_value. Es enthält den Wert, der auf der rechten Seite der Wertzuweisung steht. Damit wird der Ausdruck, der vor dem Lambdasymbol steht ausgeführt. 
+Die Wertzuweisung (`y:=2`) wird in einen besonderen Funktionsaufruf verwandelt, bei dem das Argumentsymbol (`^`) nicht definiert ist, aber statt dessen ein anderes Symbol ins Spiel kommt: `new_value`. Es enthält den Wert, der auf der rechten Seite der Wertzuweisung steht. Damit wird der Ausdruck, der vor dem Lambdasymbol steht ausgeführt. 
 
-Im Beispiel wird da die Variable x auf den Wert new_value-3 gesetzt. 
+Im Beispiel wird da die Variable `x` auf den Wert `new_value-3` gesetzt. 
 
 Eine Property kann also quasi zwei Teilfunktionen deklarieren, eine zum Setzen des Wertes ("Setter") und eine zum Bestimmen des Wertes ("Getter"). Die erstere notiert man vor dem Lambda-Symbol und die zweite danach.
 Also im Beispiel ist 
@@ -223,6 +223,14 @@ Im Beispiel wird der Wert von y auf den Wert von x zurückgeführt. y ist immer 
 Bemerkung 1: Die Möglichkeit, einen Setter zu deklarieren gibt es nicht nur für Properties sondern auch für mit dem Symbol @ deklarierte Funktionen. Das ist etwas seltsam und wird vermutlich nicht wirklich oft benötigt. Es gibt aber keinen Grund, es zu verbieten.
 
 Bemerkung 2: Eine Benutzung von new_value in einem Getter oder einer gewöhnlichen Funktion liefert einen Fehler.
+
+Bemerkung 3: Es ist auch möglich, nur den Setter zu spezifizieren. Dann kann man auf die Funktion oder Property nur mit dem Setter zugreifen.
+(leicht perverses) Beispiel:
+
+    String: ("Value at ", ^, " will be ", new_value) dump_print @;
+    String(23) := 42
+    
+(Es wird `(Value at , 23,  will be , 42)` ausgegeben.)
 
 ## Funktionen mit mehr als einem Parameter
 
