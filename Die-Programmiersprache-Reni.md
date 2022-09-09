@@ -165,7 +165,7 @@ Beispiel:
     
 Es wird wieder `(157, 20, (177, 137), false))` ausgegeben.
 
-## 6. Funktionen, die wie Variablen aussehen ##
+## 7. Funktionen, die wie Variablen aussehen ##
 
 Betrachten wir eine spezielle Klasse von Funktionen: Solche, die keinen Parameter verwenden.
 
