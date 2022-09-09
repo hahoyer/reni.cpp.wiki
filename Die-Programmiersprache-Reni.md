@@ -96,7 +96,7 @@ Auch bei den Klammern ist man nicht auf eine Sorte festgelegt. Man kann, wie im 
     	[5, (Name: "Kohl", Vorname: "Helmut", Start: 1982)];
     	[6, (Name: "Schröder", Vorname: "Gerhard", Start: 1998)];
     	[7, (Name: "Merkel", Vorname: "Angela", Start: 2005)];
-        [8, (Name: "Scholz", Vorname:  "Olaf", Start: 2021)];
+    	[8, (Name: "Scholz", Vorname:  "Olaf", Start: 2021)];
     }
 
 ## 4. Ausdrücke ##
@@ -127,15 +127,16 @@ Die Prioritätstabelle von Reni sieht folgendermassen aus:
 1. Listentrennzeichen Punkt
 2. Listentrennzeichen Semikolon
 3. Listentrennzeichen Komma
-4. Die Lambda-Symbole "@", "@!" und "@@"
-5. Das Ausrufezeichen
-6. then und else
-7. Der Wertänderungsoperator ":="
-8. Die Vergleichsoperatoren "=" und "<>"
-9. Die Vergleichsoperatoren "<", "<=", ">" und ">="
-10. Die "Strichoperationen" Plus und Minus
+4. Der Doppelpunkt
+5. Die Lambda-Symbole "@", "@!" und "@@"
+6. Das Ausrufezeichen
+7. then und else
+8. Der Wertänderungsoperator ":="
+9. Die Vergleichsoperatoren "=" und "<>"
+10. Die Vergleichsoperatoren "<", "<=", ">" und ">="
+11. Die "Strichoperationen" Plus und Minus
 11. Die "Punktoperationen" Mal, Geteilt-Durch und Modulo
-12. Die Verkettungsoperatoren "<<" und "<<:=" sowie die Instanzoperatoren ">>" und "\_A\_T\_"
+13. Die Verkettungsoperatoren "<<" und "<<:=" sowie die Instanzoperatoren ">>" und "\_A\_T\_"
 14. Alles andere
 
 Hier sind jetzt auch schon Operatoren enthalten, die später behandelt werden. 
