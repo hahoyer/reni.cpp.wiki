@@ -1,4 +1,4 @@
-## 1. "Hello world" 
+# 1. "Hello world" 
 Die einfachsten Elemente von "Reni" sind **ganze Zahlen**. Da gibt es nicht viel zu sagen: Folgen von Ziffern 0-9, eventuell mit einem vorangestellten Minuszeichen (-).
 
 Ein wenig komplexere Elemente sind **Zeichenketten**. Das sind irgendwelche Zeichen, die von einfachen (') oder doppelten (") Anführungsstrichen begrenzt sind.
@@ -124,24 +124,24 @@ Wenn man 3+4\*5 hinschreibt, so ist klar, dass man zuerst  4\*5 rechnet und das 
 Prioritäten und Klammern werden auch in Reni verwendet, um aus einem "Haufen" von Namen und Symbolen ein strukturiertes Programm zu machen. 
 Die Prioritätstabelle von Reni sieht folgendermassen aus:
 
-1. 1. Listentrennzeichen Punkt
-1. 2. Listentrennzeichen Semikolon
-1. 3. Listentrennzeichen Komma
-1. 4. Der Doppelpunkt
-1. 5. Die Lambda-Symbole "@", "@!" und "@@"
-1. 6. Das Ausrufezeichen
-1. 7. then und else
-1. 8. Der Wertänderungsoperator ":="
-1. 9. Die Vergleichsoperatoren "=" und "<>"
-1. 10. Die Vergleichsoperatoren "<", "<=", ">" und ">="
-1. 11. Die "Strichoperationen" Plus und Minus
-1. 11. Die "Punktoperationen" Mal, Geteilt-Durch und Modulo
-1. 13. Die Verkettungsoperatoren "<<" und "<<:=" sowie die Instanzoperatoren ">>" und "\_A\_T\_"
-1. 14. Alles andere
+1. Listentrennzeichen Punkt
+1. Listentrennzeichen Semikolon
+1. Listentrennzeichen Komma
+1. Der Doppelpunkt
+1. Die Lambda-Symbole "@", "@!" und "@@"
+1. Das Ausrufezeichen
+1. then und else
+1. Der Wertänderungsoperator ":="
+1. Die Vergleichsoperatoren "=" und "<>"
+1. Die Vergleichsoperatoren "<", "<=", ">" und ">="
+1. Die "Strichoperationen" Plus und Minus
+1. Die "Punktoperationen" Mal, Geteilt-Durch und Modulo
+1. Die Verkettungsoperatoren "<<" und "<<:=" sowie die Instanzoperatoren ">>" und "\_A\_T\_"
+1. Alles andere
 
 Hier sind jetzt auch schon Operatoren enthalten, die später behandelt werden. 
 
-
+# Funktionen
     
 ## 6. Funktionen ##
 
