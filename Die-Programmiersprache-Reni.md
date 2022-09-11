@@ -1,35 +1,35 @@
-# "Hello world" 
+# "Hello world"
 Die einfachsten Elemente von "Reni" sind **ganze Zahlen**. Da gibt es nicht viel zu sagen: Folgen von Ziffern 0-9, eventuell mit einem vorangestellten Minuszeichen (-).
 
 Ein wenig komplexere Elemente sind **Zeichenketten**. Das sind irgendwelche Zeichen, die von einfachen (') oder doppelten (") Anführungsstrichen begrenzt sind.
 
 Folgendes ist dabei zu beachten:
 
-1. Die Anführungsstriche am Anfang und am Ende müssen gleich sein.   
-Beispiele:  
- `"asdf"`  
-oder  
-`'qwer'`    
-2. Wenn die Zeichen der Zeichenkette das Anführungsstrichzeichen enthalten müssen, so muss es verdoppelt werden.   
-   Beispiele:     
-   `"Sag ""Tschüss"", Dieter"`  
-   oder  
-   `'L''Oreal'`.  
-   Aber:  
-   `"L'Oreal"`  
-   oder  
-   `'Sag "Tschüss", Dieter'`  
+1. Die Anführungsstriche am Anfang und am Ende müssen gleich sein.
+Beispiele:
+ `"asdf"`
+oder
+`'qwer'`
+2. Wenn die Zeichen der Zeichenkette das Anführungsstrichzeichen enthalten müssen, so muss es verdoppelt werden.
+   Beispiele:
+   `"Sag ""Tschüss"", Dieter"`
+   oder
+   `'L''Oreal'`.
+   Aber:
+   `"L'Oreal"`
+   oder
+   `'Sag "Tschüss", Dieter'`
 3. Eine Zeichenkette kann nicht über mehr als eine Zeile gehen.
 
-Es gibt einige **vordefinierte Namen** für Sachen. Eins davon ist "dump_print". Damit wird etwas in die Console, ein Logfile oder das Debug-Output-Fenster ausgegeben.   
+Es gibt einige **vordefinierte Namen** für Sachen. Eins davon ist "dump_print". Damit wird etwas in die Console, ein Logfile oder das Debug-Output-Fenster ausgegeben.
 
 
-- Beispiel:  
- `42 dump_print`  
-Dieses erste kleine Programm wird eine 42 in die Console oder so schreiben.       
-2. Beispiel:  
-   `"Hello world" dump_print`  
-Das ist das allseits berühmte Hello-World-Programm in "Reni".  
+- Beispiel:
+ `42 dump_print`
+Dieses erste kleine Programm wird eine 42 in die Console oder so schreiben.
+2. Beispiel:
+   `"Hello world" dump_print`
+Das ist das allseits berühmte Hello-World-Programm in "Reni".
 
 # Namensgebung
 Beim Programmieren ist es wichtig, Dingen einen Namen zu geben. Das geht so:
@@ -38,7 +38,7 @@ Beim Programmieren ist es wichtig, Dingen einen Namen zu geben. Das geht so:
 
 Das Beispiel definiert ein Synonym "x" für die Zahl 157.
 
-Es gibt zwei Sorten von Namen. 
+Es gibt zwei Sorten von Namen.
 
 Die erste Variante besteht aus einer Folge von Buchstaben, Ziffern und dem Unterstrich (_). Sie wird **alphanumerischer Name** genannt,
 
@@ -47,15 +47,15 @@ Folgendes ist dabei zu beachten:
 1. Diese Namen dürfen nicht mit einer Ziffer beginnen.
 2. Groß- und Kleinschreibung ist wichtig.
 
-Beispiele: `_` `a` `A` `asdf` `a12` `a_d` `FileName` `_1`  
-Beispiele, die keine Namen sind: `1a` `1` `1_`  
+Beispiele: `_` `a` `A` `asdf` `a12` `a_d` `FileName` `_1`
+Beispiele, die keine Namen sind: `1a` `1` `1_`
 
 Die zweite Variante besteht aus einem oder mehreren Symbolen. Sie wird **Symbol** oder **Symbolgruppe** genannt.
 Es sind folgende Symbole erlaubt: `°^!²§³$%&/=?\@€*+~><|:.-`. Solche Namen werden immer aus aufeinander folgenden Symbolen gebildet. Zum Beispiel ist `*-` ein Name.
 
 Für beide Arten von Namen ist noch folgendes zu beachten:
 
-1. Manche Namen haben in bestimmten Situation eine vordefinierte Bedeutung. Ein Beispiel ist das bereits beschriebene dump_print. 
+1. Manche Namen haben in bestimmten Situation eine vordefinierte Bedeutung. Ein Beispiel ist das bereits beschriebene dump_print.
 4. Manche Namen sind reserviert. Beispiele folgen.
 
 # Und und und...
@@ -68,25 +68,25 @@ Programme, die aus nur einer Zeile bestehen, sind zumeist nicht sehr sinnvoll. D
 Hier werden zwei Synonyme definiert: das "x" für die Zahl 157 und die Symbolgruppe "\*-" für die Zeichenkette "Ein Stern und ein Minus". Die zwei einzelnen Definitionen werden durch ein Semikolon (;), ein Komma (,) oder einen Punkt (.) getrennt. Welches von dreien man verwendet, ist egal, es muß nur bei längeren solchen **Listen** immer dassselbe sein, sonst gibts einen Fehler.
 Ob man einen Zeilenumbruch verwendet oder nicht, ist für die Bedeutung des Programms unerheblich. Es steigert aber unter Umständen die Lesbarkeit.
 
-Nicht jede solche Anweisung muss einen Namen definieren: 
+Nicht jede solche Anweisung muss einen Namen definieren:
 
     x : 157;
     x dump_print;
     *- : "Ein Stern und ein Minus";
     *- dump_print
-    
+
 Hiermit werden wieder "x" und "*-" definert und danach ihre Werte in die Konsole ausgegeben. Also: `157Ein Stern und ein Minus`. (Man beachte, dass beide Ausgaben blöderweise direkt hintereinander erfolgen. Wie das besser geht, kommt später.)
 
 So eine Folge von Ausdrücken kann an allen Stellen verwendet werden. Beispiel:
-    
+
     x: (4, 8, 15, 16, 23, 42);
     ("Die Lottozahlen lauten: "; x; "Wir gratulieren den Gewinnern.") dump_print
-    
 
-Damit das eindeutig wird, muß man hier Klammern setzen. Die Konsole enthält nach diesen Anweisungen: `(Die Lottozahlen lauten: , (4, 8, 15, 16, 23, 42), Wir gratulieren den Gewinnern.)`  
-Auch bei den Klammern ist man nicht auf eine Sorte festgelegt. Man kann, wie im Beispiel runde Klammern verwenden, aber auch eckige ([) (]) oder geschweifte ({) (}). Wie bei den Listentrennzeichen Semikolon und Komma ist es bei den Klammern ebenfalls unerheblich, welche verwendet werden. Sie müssen lediglich zusammen passen. Das hilft, wenn es mal komplexer wird:
-    
-    AlleKanzler : 
+
+Damit das eindeutig wird, muß man hier Klammern setzen. Die Konsole enthält nach diesen Anweisungen: `(Die Lottozahlen lauten: , (4, 8, 15, 16, 23, 42), Wir gratulieren den Gewinnern.)`
+Auch bei den Klammern ist man nicht auf eine Sorte festgelegt. Man kann, wie im Beispiel runde Klammern verwenden, aber auch eckige ([) (]) oder geschweifte ({) (}). Bei den Klammern ist es fast unerheblich, welche verwendet werden. Sie müssen lediglich zusammen passen. Das hilft, wenn es mal komplexer wird:
+
+    AlleKanzler :
     {
     	[0, (Name: "Adenauer", Vorname: "Konrad", Start: 1949)];
     	[1, (Name: "Ehrhard", Vorname: "Ludwig", Start: 1963)];
@@ -99,10 +99,12 @@ Auch bei den Klammern ist man nicht auf eine Sorte festgelegt. Man kann, wie im 
     	[8, (Name: "Scholz", Vorname:  "Olaf", Start: 2021)];
     }
 
+Später werden wir noch sehen, dass die verschiedenen Klammern dezente Unterschiede aufweisen. Es geht darum, ob die Listenelemente von Aussen referenziert werden können.
+
 # Ausdrücke
 Statt Zahlen oder Zeichenketten kann man auch kompliziertere Ausdrücke benutzen. Es gibt eine Menge vordefinierter Operationen, die dafür verwendet werden könnten. Später werden wir noch sehen, wie man auch selbst neue Operationen definieren kann.
 
-Für Zahlen gibt es die Rechenoperationen Plus (+), Minus (-), Mal (*), Geteilt-durch (/) und Modulo (\\). Diese Operationen ergeben wieder eine Zahl. 
+Für Zahlen gibt es die Rechenoperationen Plus (+), Minus (-), Mal (*), Geteilt-durch (/) und Modulo (\\). Diese Operationen ergeben wieder eine Zahl.
 
 Ausserdem gibt es die Vergleichsoperatoren Kleiner (<), Größer (>), Gleich (=), Kleiner-Gleich (<=), Größer-Gleich (>=) und Ungleich (<>). Diese ergeben einen booleschen Wert, der "true" oder "false" sein kann.
 
@@ -111,17 +113,17 @@ Für Listen gibt es den absichtlich häßlichen Operator "\_A\_T\_", mit dem man
 *Bemerkung: Der At-Operator ist normalerweise nicht freigeschaltet. Damit das Beispiel tatsächlich funktioniert, müßten noch Zugriffsrechte erweitert werden. Wie das funktioniert, wird später erklärt.*
 
 Beispiel:
-    
+
     x : 157;
     y : x * 3 - 451;
     z : (sum: x+y; diff: x-y);
     b : z sum < z diff;
     (x, y, z, b) dump_print
-    
+
 Es wird `(157, 20, (177, 137), false))` ausgegeben.
 ## Klammerung
 Wenn man 3+4\*5 hinschreibt, so ist klar, dass man zuerst  4\*5 rechnet und das Ergebnis zu 3 addiert. Das ist so, weil die Priorität der Operation "Mal" höher ist als die Priorität der Operation "Plus". Möchte man es anders, so muss man Klammern verwenden: (3+4)\*5. Jetzt wird zuerst 3+4 gerechnet und das Ergebnis mit 5 multipliziert.
-Prioritäten und Klammern werden auch in Reni verwendet, um aus einem "Haufen" von Namen und Symbolen ein strukturiertes Programm zu machen. 
+Prioritäten und Klammern werden auch in Reni verwendet, um aus einem "Haufen" von Namen und Symbolen ein strukturiertes Programm zu machen.
 Die Prioritätstabelle von Reni sieht folgendermassen aus:
 
 1. Listentrennzeichen Punkt
@@ -139,30 +141,30 @@ Die Prioritätstabelle von Reni sieht folgendermassen aus:
 1. Die Verkettungsoperatoren "<<" und "<<:=" sowie die Instanzoperatoren ">>" und "\_A\_T\_"
 1. Alles andere
 
-Hier sind jetzt auch schon Operatoren enthalten, die später behandelt werden. 
+Hier sind jetzt auch schon Operatoren enthalten, die später behandelt werden.
 
 # Funktionen
-    
+
 ## Einfache Funktionen
 
-Für richtige Programme unumgänglich sind **Funktionen**. Sie geben Vorschriften an und können in Ausdrücken verwendet werden. 
+Für richtige Programme unumgänglich sind **Funktionen**. Sie geben Vorschriften an und können in Ausdrücken verwendet werden.
 Um eine Funktion zu definieren, werden das Lambda-Symbol "@" und eventuell das Argumentsymbol "^" verwendet. Hier ein einfaches Beispiel:
-    
+
     EinsDazu : @ ^ + 1;
     EinsDazu(15) dump_print
-    
+
 Es wird `16` ausgegeben.
 
-Funktionen können, wie andere Ausdrücke auch an so ziemlich allen Stellen deklariert und verwendet werden. 
+Funktionen können, wie andere Ausdrücke auch an so ziemlich allen Stellen deklariert und verwendet werden.
 
 Beispiel:
-    
+
     x : 157;
     y : x * 3 - 451;
     z : @(sum: ^ + y; diff: ^ - y);
     b : z(x) sum < z(x) diff;
     (x, y, z(x), b) dump_print
-    
+
 Es wird wieder `(157, 20, (177, 137), false))` ausgegeben.
 
 ## Funktionen, die wie Variablen aussehen
@@ -170,7 +172,7 @@ Es wird wieder `(157, 20, (177, 137), false))` ausgegeben.
 Betrachten wir eine spezielle Klasse von Funktionen: Solche, die keinen Parameter verwenden.
 
 Beispiel:
-    
+
     x : 10;
     y : @ x * 3;
     y() dump_print
@@ -180,7 +182,7 @@ Beispiel:
 Im Beispiel ist y so eine Funktion. In Reni kann man die Funktion nun so vereinbaren, dass die Klammern weggelassen werden können, also eigentlich weggelassen werden müssen. Das nennt man dann **Property**:
 
 Beispiel:
-    
+
     x : 10;
     y : @! x + 3;
     y dump_print
@@ -191,34 +193,34 @@ Man beachte, dass das Lambdasymbol nun `@!` ist und nicht nur `@`.
 
 Bemerkung: In einer solchen Funktion liefert die Verwendung des Argumentsymbols (`^`) einen Fehler.
 
-Da entsteht natürlich sofort die Frage nach der Möglichkeit, die Property auch zu setzen, also so etwas wie `y:=2` zu erlauben. 
-Die Antwort ist: Natürlich geht das! Man muss dann aber spezifizieren, was gemacht werden soll bei `y:=2`. 
+Da entsteht natürlich sofort die Frage nach der Möglichkeit, die Property auch zu setzen, also so etwas wie `y:=2` zu erlauben.
+Die Antwort ist: Natürlich geht das! Man muss dann aber spezifizieren, was gemacht werden soll bei `y:=2`.
 
 Beispiel:
-    
-    x : 10;
+
+    !mutable x : 10;
     y : x:= new_value - 3 @! x + 3;
     y := 2;
     (x, y) dump_print;
 
 (Es wird `(1, 2)` ausgegeben.)
 
-Die Wertzuweisung (`y:=2`) wird in einen besonderen Funktionsaufruf verwandelt, bei dem das Argumentsymbol (`^`) nicht definiert ist, aber statt dessen ein anderes Symbol ins Spiel kommt: `new_value`. Es enthält den Wert, der auf der rechten Seite der Wertzuweisung steht. Damit wird der Ausdruck, der vor dem Lambdasymbol steht, ausgeführt. 
+Die Wertzuweisung (`y:=2`) wird in einen besonderen Funktionsaufruf verwandelt, bei dem das Argumentsymbol (`^`) nicht definiert ist, aber statt dessen ein anderes Symbol ins Spiel kommt: `new_value`. Es enthält den Wert, der auf der rechten Seite der Wertzuweisung steht. Damit wird der Ausdruck, der vor dem Lambdasymbol steht, ausgeführt.
 
-Im Beispiel wird da die Variable `x` auf den Wert `new_value-3` gesetzt. 
+Im Beispiel wird da das Element `x` auf den Wert `new_value-3` gesetzt. Das Schlüsselwort `!mutable` bei der Deklaration von `x` ist erforderlich, damit das Element eine Variable wird. Genaueres später.
 
 Eine Property kann also quasi zwei Teilfunktionen deklarieren, eine zum Setzen des Wertes ("Setter") und eine zum Bestimmen des Wertes ("Getter"). Die erstere notiert man vor dem Lambda-Symbol und die zweite danach.
-Also im Beispiel ist 
+Also im Beispiel ist
 
-    x:= new_value - 3 
+    x:= new_value - 3
 
-der Setter und 
+der Setter und
 
     x + 3
 
-der Getter. 
+der Getter.
 
-Im Beispiel wird der Wert von `y` auf den Wert von `x` zurückgeführt. `y` ist immer um 3 größer als `x`. Das Beispiel mag in seiner Einfachkeit nicht sehr sinnvoll aussehen, aber derartige Anwendungen für Properties - wenngleich etwas komplizierter - gibt es beim Programmieren zuhauf. 
+Im Beispiel wird der Wert von `y` auf den Wert von `x` zurückgeführt. `y` ist immer um 3 größer als `x`. Das Beispiel mag in seiner Einfachkeit nicht sehr sinnvoll aussehen, aber derartige Anwendungen für Properties - wenngleich etwas komplizierter - gibt es beim Programmieren zuhauf.
 
 Bemerkung 1: Die Möglichkeit, einen Setter zu deklarieren gibt es nicht nur für Properties sondern auch für mit dem Symbol `@` deklarierten Funktionen. Das ist etwas seltsam und wird vermutlich nicht wirklich oft benötigt. Es gibt aber keinen Grund, es zu verbieten.
 
@@ -229,32 +231,32 @@ Bemerkung 3: Es ist auch möglich, nur den Setter zu spezifizieren. Dann kann ma
 
     String: ("Value at ", ^, " will be ", new_value) dump_print @;
     String(23) := 42
-    
+
 (Es wird `(Value at , 23,  will be , 42)` ausgegeben.)
 
 ## Kompliziertere Funktionen
 
-Betrachten wir das folgende Beispiel: 
+Betrachten wir das folgende Beispiel:
 
     Sum: @ ^x + ^y
     Sum(x:2,y:3) dump_print
 
-Es wird `5` ausgegeben. 
+Es wird `5` ausgegeben.
 
 Das Argumentsymbol repräsentiert im Beispielaufruf den Wert `(x:2; y:3)`. In der Funktion Sum werden das `x` und das `y` des Argumentes addiert.
 
-Zusätzliche Argumentfelder werden ignoriert. Würde man folgendes schreiben: 
+Zusätzliche Argumentfelder werden ignoriert. Würde man folgendes schreiben:
 
     Sum: @ ^x + ^y
     Sum(x:2,y:3,z:123) dump_print
 
-würde dasselbe herauskommen. 
+würde dasselbe herauskommen.
 
 Fehlende Argumentfelder liefern einen Fehler.
 
 Dass das so ist, liegt an der einfachen Art wie Sum definiert ist. Man kann auch eine Parametervalidierung in der Funktion durchführen. Das erfordert aber aber Sprachkomponenten, die in einem späteren Kapitel erklärt werden (Metaprogrammierung).
 
-Mit Hilfe des hässlichen At-Operators kann man auch Funktionen schreiben, die sogenannte Stellungsparameter haben: 
+Mit Hilfe des hässlichen At-Operators kann man auch Funktionen schreiben, die sogenannte Stellungsparameter haben:
 
     Sum: @ ^ _A_T_ 0 + ^ _A_T_ 1
     Sum(2,3) dump_print
@@ -263,20 +265,20 @@ Naja, also mir gefällt das nicht...
 
 Vielleicht schreibt man dann besser so:
 
-    Sum: @ 
-    ( 
+    Sum: @
+    (
       x: ^ _A_T_ 0;
       y: ^ _A_T_ 1;
       return: x+y
     ) return;
     Sum(2,3) dump_print
 
-Hier sieht man auch mal ein Beispiel für einen Block von Anweisungen mit einem Returnwert. 
-Der Block mit den drei Deklarationen liefert den Wert `(x:2, y:3, return:5)`. Das return nach der Klammer pickt sich daraus die 5 und das wird das Ergebnis des Funktionsaufrufes. 
-Man beachte, dass die Variable return auch Weihnachtsmann heißen könnte (Aber return sagt natürlich besser aus, was sie tut.):  
+Hier sieht man auch mal ein Beispiel für einen Block von Anweisungen mit einem Returnwert.
+Der Block mit den drei Deklarationen liefert den Wert `(x:2, y:3, return:5)`. Das return nach der Klammer pickt sich daraus die 5 und das wird das Ergebnis des Funktionsaufrufes.
+Man beachte, dass das Element return auch Weihnachtsmann heißen könnte (Aber return sagt natürlich besser aus, was sie tut.):
 
-    Sum: @ 
-    ( 
+    Sum: @
+    (
       x: ^ _A_T_ 0;
       y: ^ _A_T_ 1;
       Weihnachtsmann: x+y
@@ -285,15 +287,141 @@ Man beachte, dass die Variable return auch Weihnachtsmann heißen könnte (Aber 
 
 Auch für einen solchen Fall kann (und sollte) man noch eine Parametervalidierung anfügen.
 
-Wichtig ist auch, dass die Reihenfolge der drei Deklarationen keine Rolle spielt. Der Compiler macht das schon. Nur bei Seiteneffekten müsste man aufpassen, die gibt's aber hier nicht. 
+Wichtig ist auch, dass die Reihenfolge der drei Deklarationen keine Rolle spielt. Der Compiler macht das schon. Nur bei Seiteneffekten müsste man aufpassen, die gibt's aber hier nicht.
 
 Wie das mit Seiteneffekten genau funktioniert und was dabei zu beachten ist, wird auch später erklärt.
 
 Bei zyklischen Referenzen kommt eine Fehlermeldung.
 
+# Compound
 
+Wie im vorigen Text schon angedeutet, kann man Listen von Ausdrücken verwenden:
 
+    x : 157;
+    x dump_print;
+    *- : "Ein Stern und ein Minus";
+    *- dump_print
 
+Eine solche Liste definiert ein zusammengesetztes Objekt (**Compound**), im Gegensatz zu einem einfachen Objekt wie einer Zahl oder einer Zeichenkette.
 
+## Klammern und Sichtbarkeit
+
+Wenn eine solche Liste mit einer Klammer versehen wird, so werden unter Umständen die einzelen Elemente nicht mehr von Aussen zugreifbar.
+Das folgende Beispiel zeigt eine komplexe Zahl unter Verwendung der runden Klammern:
+
+    complex : (re: 2, im: 1);
+    (complex re, "+", complex im, "*i") dump_print;
+    pair: (23, 42);
+    (pair _A_T_ 0, "/", pair _A_T_ 1) dump_print;
+
+Die runden Klammern lassen alles zu. Es gibt keinen Fehler.
+Verwenden wir nur mal eckige Klammern:
+
+    complex : [re: 2, im 1];
+    (complex re, "+", complex im, "*i") dump_print;
+    pair: [23, 42];
+    (pair _A_T_ 0, "/", pair _A_T_ 1) dump_print;
+
+Die zweite Zeile wird Fehler melden: "Undefinded element 're'", sowie "Undefinded element 'im'".
+Das liegt daran, dass bei der eckigen Klammer die Elementnamen nicht nach Aussen bekannt. Möchte man auf ein Element zugreifen, muß man es als "public" markieren (Kommt später).
+Das häßliche At-Symbol ist aber erlaubt.
+Aber nicht bei geschweiften Klammern:
+
+    complex : {re: 2, im: 1};
+    (complex re, "+", complex im, "*i") dump_print;
+    pair: {23, 42};
+    (pair _A_T_ 0, "/", pair _A_T_ 1) dump_print;
+
+Hier werden beide dump_print-Anweisungen Fehler melden.
+
+## Zugriffsmarkierung und Sichtbarkeit
+
+Die Zugriffsmöglichkeiten, die die Klammern festlegen, sich nur als Vorgabe zu verstehen. Man kann sie durch **Tags** an die Bedürfnisse anpassen.
+Ein Tag ist eine Markierung eines Ausdruckes und dient verschieden Zwecken.
+Hier werden die Zugriffsmarkierugen ("Access tags") eingeführt.
+Es gibt folgende:
+- !public
+- !non_public
+- !positional
+- !non_positional
+Mit denen kann man die Zugriffsrechte explizit setzen.
+Die Zugriffsmarkierung kann vor der Klammer stehen oder vor jedem einzelnen Element.
+Wenn sie direkt vor einer Klammer steht, so bestimmt sie die Vorgabe der Zugriffsrechte für die direkten Elemente der Klammern.
+Verschachtelte Klammern haben wieder ihre normalen Zugriffsrechte.
+
+Ein Beispiel:
+
+    complex : !public {re: 2, im: 1};
+    (complex re, "+", complex im, "*i") dump_print;
+    pair: !positional {23, 42};
+    (pair _A_T_ 0, "/", pair _A_T_ 1) dump_print;
+
+Das kompiliert!
+Oder:
+
+    complex : {!public re: 2, !public im: 1};
+    (complex re, "+", complex im, "*i") dump_print;
+    pair: {!positional 23, !positional 42};
+    (pair _A_T_ 0, "/", pair _A_T_ 1) dump_print;
+
+Das auch.
+Man kann die Elemnte auch verstecken:
+
+    complex : !non_public (re: 2, im 1);
+    (complex re, "+", complex im, "*i") dump_print;
+    pair: !non_positional (23, 42);
+    (pair _A_T_ 0, "/", pair _A_T_ 1) dump_print;
+
+Das liefert wieder die Fehlermeldungen "Undefined element" bei `complex` und `pair`.
+
+Natürlich kann diese Tags beliebig kombinieren und so Strukturen erschaffen, die sowohl nach Aussen sichtbare als auch private Elemente haben.
+
+Bemerkung: Die Funktion `dump_print` ist eine Debug-Funktion und kümmert sich absolut nicht um public und positional.
+
+## Variable, Wertzuweisung und Typen
+
+Mit Hilfe des Tags `!mutable` wird aus einem normalen Element eine **Variable**. Variablen können mittels der Wertzuweisung ihren Wert ändern.
+
+    money : {!public !mutable value: 20, !public currency: "Yen"};
+    money value := 10; # ok
+    money curreny := "Dollar"; # Error!!!!
+
+Hier wird eine Struktur definiert, die einen Geldbetrag darstellt. Es gibt einen Wert und eine Währung.
+Der Wert hat den Tag `!mutable`, die Währung nicht.
+Deshalb wird der Versuch, die Währung zu ändern, einen Kompilerfehler auslösen.
+
+Bemerkung: Funktionen und Properties können nicht zu Variablen erklärt werden.
+
+Um eine Wertzuweisung richtig zu verstehen benötigt man ein weiteres Konzept: das eines Types.
+Jeder Wert hat einen Typ. Zum Beispiel hat 20 den Typ bit\*6.
+In unserer Deklaration hat also `money value` den Type bit\*6.
+Die Wertzuweisung kann nur den Wert ändern. Der Typ bleibt immer gleich.
+Deshalb muß in der Anweisung `money value := 10` die 10, die den Typ bit\*5 hat in einen Wert vom Typ bit\*6 konvertiert werden.
+Das ist in diesem Fall relativ harmlos: es wird das höchste bit mit dem Wert 0 ergänzt.
+
+Was passiert, wenn man zum Beispiel `money value := 1000` schreibt?
+Es wird eine Kompilermeldung ausgegeben: "Invalid Conversion".
+Die Variable `money value` muß groß genug definiert werden:
+
+    money : {!public !mutable value: 1000000000000, !public currency: "Yen"};
+    money value := 10; # ok
+    money value := 1000; # ok
+
+Man kann auch einen Typ direkt festlegen. Das erfordert etwas mehr Wissen über Reni. Hier zum "Schnuppern" mal zwei Varianten:
+
+    money : {!public !mutable value: 1000000000000 type instance(10), !public currency: "Yen"};
+
+oder
+
+    money : {!public !mutable value: system MaxNumber64 type instance(10), !public currency: "Yen"};
+
+Die Idee ist, dass man den Wert mit dem instance-Operator anlegt. Dabei steht vorn der Typ und in der Klammer der Wert.
+
+Den Typ erhält man, indem auf einen Wert der type-Suffix angewendet wird.
+
+`system MaxNumber64` ist ein vordefinierter Wert, der die größte Zahl mit 64 Bit repräsentiert.
+Dafür benötigt man jedoch die Standardlibrary.
+
+Das waren jetzt eine Menge neuer Konzepte. Diese werden nach und nach in späteren Kapiteln erläutert.
 
 
