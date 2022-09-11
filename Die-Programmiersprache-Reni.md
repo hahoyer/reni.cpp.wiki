@@ -307,7 +307,7 @@ Eine solche Liste definiert ein zusammengesetztes Objekt (**Compound**), im Gege
 ## Klammern und Sichtbarkeit
 
 Wenn eine solche Liste mit einer Klammer versehen wird, so werden unter Umständen die einzelen Elemente nicht mehr von Aussen zugreifbar.
-Das folgende Beispiel zeigt eine komplexe Zahl unter Verwendung der runden Klammern:
+Das folgende Beispiel zeigt eine Zahl vom mathematischen Typ "komplex" unter Verwendung der runden Klammern:
 
     complex : (re: 2, im: 1);
     (complex re, "+", complex im, "*i") dump_print;
@@ -315,7 +315,8 @@ Das folgende Beispiel zeigt eine komplexe Zahl unter Verwendung der runden Klamm
     (pair _A_T_ 0, "/", pair _A_T_ 1) dump_print;
 
 Die runden Klammern lassen alles zu. Es gibt keinen Fehler.
-Verwenden wir nur mal eckige Klammern:
+
+Verwenden wir nun mal eckige Klammern:
 
     complex : [re: 2, im 1];
     (complex re, "+", complex im, "*i") dump_print;
@@ -323,8 +324,9 @@ Verwenden wir nur mal eckige Klammern:
     (pair _A_T_ 0, "/", pair _A_T_ 1) dump_print;
 
 Die zweite Zeile wird Fehler melden: "Undefinded element 're'", sowie "Undefinded element 'im'".
-Das liegt daran, dass bei der eckigen Klammer die Elementnamen nicht nach Aussen bekannt. Möchte man auf ein Element zugreifen, muß man es als "public" markieren (Kommt später).
+Das liegt daran, dass bei der eckigen Klammer die Elementnamen nicht nach Aussen publiziert werden. Möchte man auf ein Element zugreifen, muß man es als "public" markieren (Kommt später).
 Das häßliche At-Symbol ist aber erlaubt.
+
 Aber nicht bei geschweiften Klammern:
 
     complex : {re: 2, im: 1};
@@ -336,17 +338,19 @@ Hier werden beide dump_print-Anweisungen Fehler melden.
 
 ## Zugriffsmarkierung und Sichtbarkeit
 
-Die Zugriffsmöglichkeiten, die die Klammern festlegen, sich nur als Vorgabe zu verstehen. Man kann sie durch **Tags** an die Bedürfnisse anpassen.
+Die Zugriffsmöglichkeiten, die die Klammern festlegen, sind nur als Vorgabe zu verstehen. Man kann sie durch **Tags** an die Bedürfnisse anpassen.
 Ein Tag ist eine Markierung eines Ausdruckes und dient verschieden Zwecken.
 Hier werden die Zugriffsmarkierugen ("Access tags") eingeführt.
 Es gibt folgende:
+
 - !public
 - !non_public
 - !positional
 - !non_positional
+
 Mit denen kann man die Zugriffsrechte explizit setzen.
 Die Zugriffsmarkierung kann vor der Klammer stehen oder vor jedem einzelnen Element.
-Wenn sie direkt vor einer Klammer steht, so bestimmt sie die Vorgabe der Zugriffsrechte für die direkten Elemente der Klammern.
+Wenn sie direkt vor einer Klammer steht, so bestimmt sie die Vorgabe der Zugriffsrechte für die direkten Elemente der Klammer.
 Verschachtelte Klammern haben wieder ihre normalen Zugriffsrechte.
 
 Ein Beispiel:
@@ -357,6 +361,7 @@ Ein Beispiel:
     (pair _A_T_ 0, "/", pair _A_T_ 1) dump_print;
 
 Das kompiliert!
+
 Oder:
 
     complex : {!public re: 2, !public im: 1};
@@ -365,6 +370,7 @@ Oder:
     (pair _A_T_ 0, "/", pair _A_T_ 1) dump_print;
 
 Das auch.
+
 Man kann die Elemnte auch verstecken:
 
     complex : !non_public (re: 2, im 1);
@@ -382,13 +388,14 @@ Bemerkung: Die Funktion `dump_print` ist eine Debug-Funktion und kümmert sich a
 
 Mit Hilfe des Tags `!mutable` wird aus einem normalen Element eine **Variable**. Variablen können mittels der Wertzuweisung ihren Wert ändern.
 
-    money : {!public !mutable value: 20, !public currency: "Yen"};
+    !mutable money : {!public !mutable value: 20, !public currency: "Yen"};
     money value := 10; # ok
     money curreny := "Dollar"; # Error!!!!
 
 Hier wird eine Struktur definiert, die einen Geldbetrag darstellt. Es gibt einen Wert und eine Währung.
 Der Wert hat den Tag `!mutable`, die Währung nicht.
 Deshalb wird der Versuch, die Währung zu ändern, einen Kompilerfehler auslösen.
+Die gesamte Struktur (`money`) muß auch als Variable erklärt werden, damit eine Änderung eines Elementes erlaubt ist.
 
 Bemerkung: Funktionen und Properties können nicht zu Variablen erklärt werden.
 
@@ -403,17 +410,17 @@ Was passiert, wenn man zum Beispiel `money value := 1000` schreibt?
 Es wird eine Kompilermeldung ausgegeben: "Invalid Conversion".
 Die Variable `money value` muß groß genug definiert werden:
 
-    money : {!public !mutable value: 1000000000000, !public currency: "Yen"};
+    !mutable money : {!public !mutable value: 1000000000000, !public currency: "Yen"};
     money value := 10; # ok
     money value := 1000; # ok
 
 Man kann auch einen Typ direkt festlegen. Das erfordert etwas mehr Wissen über Reni. Hier zum "Schnuppern" mal zwei Varianten:
 
-    money : {!public !mutable value: 1000000000000 type instance(10), !public currency: "Yen"};
+    !mutable money : {!public !mutable value: 1000000000000 type instance(10), !public currency: "Yen"};
 
 oder
 
-    money : {!public !mutable value: system MaxNumber64 type instance(10), !public currency: "Yen"};
+    !mutable money : {!public !mutable value: system MaxNumber64 type instance(10), !public currency: "Yen"};
 
 Die Idee ist, dass man den Wert mit dem instance-Operator anlegt. Dabei steht vorn der Typ und in der Klammer der Wert.
 
