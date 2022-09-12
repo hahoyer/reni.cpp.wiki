@@ -431,4 +431,256 @@ Dafür benötigt man jedoch die Standardlibrary.
 
 Das waren jetzt eine Menge neuer Konzepte. Diese werden nach und nach in späteren Kapiteln erläutert.
 
+# Vordefinierte Typen
+
+## Ganze Zahlen
+
+Folgen von Ziffern 0-9 - eventuell angeführt von einem Vorzeichen - werden als ganze Zahlen bezeichnet.
+Die Zahlen werden als Bitfolgen dargestellt. Für Negative Zahlen wird das sogennannte Zweiercomplement verwendet.
+Die Frage ist, wieviel Bits hat eine Zahl?
+
+Jede Ganze Zahl hat in Reni den Typ bit(\<n\>), wobei n die Anzahl der Bits angibt.
+Wenn man eine Zahl hinschreibt, so bekommt sie vom Kompiler einen Typ zugewiesen. Die Anzahl der Bits folgt aus der Größe der Zahl.
+
+Beispiele:
+
+Positive Zahlen haben immer das erste Bit auf 0 gesetzt:
+
+<table>
+  <thead>
+    <tr>
+      <th>Zahl</th>
+      <th>Bitfolge</th>
+      <th>Länge</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>01</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>010</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>011</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>0100</td>
+      <td>4</td>
+    </tr>
+  </tbody>
+</table>
+
+Negative Zahlen haben immer das erste Bit auf 1 gesetzt:
+
+<table>
+  <thead>
+    <tr>
+      <th>Zahl</th>
+      <th>Bitfolge</th>
+      <th>Länge</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>-1</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>-2</td>
+      <td>10</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>-3</td>
+      <td>101</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>-4</td>
+      <td>100</td>
+      <td>4</td>
+    </tr>
+  </tbody>
+</table>
+
+Diese Methode hat den Vorteil, dass man bei positiven Zahlen beliebig viele Nullen und bei negativen Zahlen beliebig viele Einsen an den höchsten Stellen hinzufügen kann.
+Das nennt man Vorzeichenexpansion und erleichtert die Konvertiertung ungemein.
+
+<table>
+  <thead>
+    <tr>
+      <th>Zahl</th>
+      <th>Bitfolge</th>
+      <th>Länge</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>0</td>
+      <td>00</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>0</td>
+      <td>000</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>0</td>
+      <td>0...0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>01</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>001</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>0001</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>0...01</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>-1</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>-1</td>
+      <td>11</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>-1</td>
+      <td>111</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>-1</td>
+      <td>1...1</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
+Wenn man jetzt mit Zahlen rechnet, dann wird der Typ des Ergebnisses aus den Typen der Operanden und der Operation nach folgenden Regeln bestimmt:
+
+<table>
+  <thead>
+    <tr>
+      <th>Operation</th>
+      <th>Länge der Operanden</th>
+      <th>Länge des Ergebnisses</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>+</td>
+      <td>m, n</td>
+      <td>max(m,n)+1</td>
+    </tr>
+    <tr>
+      <td>-</td>
+      <td>m, n</td>
+      <td>max(m,n)+1</td>
+    </tr>
+    <tr>
+      <td>*</td>
+      <td>m, n</td>
+      <td>m + n + 1</td>
+    </tr>
+    <tr>
+      <td>/</td>
+      <td>m, n</td>
+      <td>max(0, m - n) + 2</td>
+    </tr>
+    <tr>
+      <td>+ (Vorzeichen)</td>
+      <td>m</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>- (Vorzeichen)</td>
+      <td>m</td>
+      <td>m+1</td>
+    </tr>
+  </tbody>
+</table>
+
+Man beachte, dass die Werte dabei keine Rolle spielen. Die Regeln sollen sicher stellen, dass die Operationen keinen Überlauf erzeugen - egal welche Werte die Operanden haben.
+
+Das sieht sehr einfach aus und man kann kaum glauben, dass das immer so funktioniert.
+Das tut es auch nur, bis Variablen ins Spiel kommen. Und dabei ist die Wertzuweisung der Spielverderber.
+
+Beispiel:
+
+    !mutable value : 5; # Typ ist bit(4)
+    value := value+1; # Kompilermeldung "Invalid Conversion"
+
+Nach den Regeln hat `value+1` den Typ bit(5), da value bit(4) und 1 bit(2) ist, und wir es mit einer Addition zu tun haben. Damit würde die Wertzuweisung eine Konvertierung erfordern, die möglicherweise den Wert verfälscht. Man nennt das auch Überlauf.
+
+In Reni wird bei dieser Schreibweise garnicht gecheckt, ob es wirklich einen Überlauf gäbe.
+
+Man kann auch sagen, "Ich weiss, was ich tue, mach einfach und beschwer dich nicht!". Das heißt in Reni **enable_cut**:
+
+    !mutable value : 5; # Typ ist bit(4)
+    value := (value+1) enable_cut;
+
+Dann sagt man dem Kompiler, dass Abschneiden hier kein Problem ist. Das kompiliert dann so. Aber spätestens nach zwei weiteren Erhöhungen von value ist das Geld futsch bzw. zu Schulden geworden. Denn auch hier wird nicht gecheckt ob ein Überlauf stattfindet.
+Wenn man das will, muß man selbst einen Test programmieren.
+
+Bemerkung für Experten: Die interne Darstellung der Zahlen kann auch mehr Bits haben als Anzahl der Bits des Typs. Vermutlich wird da immer auf ganze Byte oder Machschinenwortlänge aufgerundet. Das hängt vom Kompiler ab.
+
+## Binär-, Oktal- und Hexadezimalzahlen
+
+Die Zahlen werden, wie beschrieben im Dezimalsystem notiert. Was aber wenn man ein anderes Zahlensystem benötigt?
+Kein Problem, solange die Basis des Zahlensystems nicht größer als 36 ist.
+Das wird ermöglicht durch den Operator **to_number_of_base**.
+
+    binary: '1110' to_number_of_base 2,
+    octal: '16' to_number_of_base 8,
+    hexadecimal: 'e' to_number_of_base 16,
+
+Der Wert ist immer 14.
+Bemerkung: Die Vorzeichenregelung ist nicht geändert. Die Werte von to_number_of_base sind immer positiv. Deshalb ist der Wert des Elementes `binary` auch 14 und nicht -2.
+
+## Festkommazahlen, Gleitkommazahlen
+
+_Noch nicht definiert. Vermutlich wird es so:
+Diese Zahlen werden von Reni nicht definiert. Die Implementierung erfolgt komplett in Bilbliotheken.
+Für Konstanten wird eine Stringdarstellung analog den Binär-, Oktal- und Hexadezimalzahlen angeboten. Um die Rechenoperationen performant zu gestalten, muß man diese Bibliotheken irgendwie mit auf den Zielprozessor zugeschnittenen Maschinenbefehlen versehen. Wie genau das gehen kann, ist noch mir nicht klar. Das ist vermutlich ziemliche Rocketscience._
+
+
+
+
+
 
