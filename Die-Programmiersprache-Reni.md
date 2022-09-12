@@ -134,12 +134,15 @@ Die Prioritätstabelle von Reni sieht folgendermassen aus:
 1. Das Ausrufezeichen
 1. then und else
 1. Der Wertänderungsoperator ":="
-1. Die Vergleichsoperatoren "=" und "<>"
-1. Die Vergleichsoperatoren "<", "<=", ">" und ">="
-1. Die "Strichoperationen" Plus und Minus
-1. Die "Punktoperationen" Mal, Geteilt-Durch und Modulo
-1. Die Verkettungsoperatoren "<<" und "<<:=" sowie die Instanzoperatoren ">>" und "\_A\_T\_"
-1. Alles andere
+2. Das logische Oder "|"
+3. Das logische Und "&"
+4. Das logische Not "~"
+5. Die Vergleichsoperatoren "=" und "<>"
+6. Die Vergleichsoperatoren "<", "<=", ">" und ">="
+7. Die "Strichoperationen" Plus und Minus
+8. Die "Punktoperationen" Mal, Geteilt-Durch und Modulo
+9. Die Verkettungsoperatoren "<<" und "<<:=" sowie die Instanzoperatoren ">>" und "\_A\_T\_"
+10. Alles andere
 
 Hier sind jetzt auch schon Operatoren enthalten, die später behandelt werden.
 
@@ -400,10 +403,10 @@ Die gesamte Struktur (`money`) muß auch als Variable erklärt werden, damit ein
 Bemerkung: Funktionen und Properties können nicht zu Variablen erklärt werden.
 
 Um eine Wertzuweisung richtig zu verstehen benötigt man ein weiteres Konzept: das eines Types.
-Jeder Wert hat einen Typ. Zum Beispiel hat 20 den Typ bit\*6.
-In unserer Deklaration hat also `money value` den Type bit\*6.
+Jeder Wert hat einen Typ. Zum Beispiel hat 20 den Typ number(6).
+In unserer Deklaration hat also `money value` den Type number(6).
 Die Wertzuweisung kann nur den Wert ändern. Der Typ bleibt immer gleich.
-Deshalb muß in der Anweisung `money value := 10` die 10, die den Typ bit\*5 hat in einen Wert vom Typ bit\*6 konvertiert werden.
+Deshalb muß in der Anweisung `money value := 10` die 10, die den Typ number(5) hat in einen Wert vom Typ number(6) konvertiert werden.
 Das ist in diesem Fall relativ harmlos: es wird das höchste bit mit dem Wert 0 ergänzt.
 
 Was passiert, wenn man zum Beispiel `money value := 1000` schreibt?
@@ -433,13 +436,46 @@ Das waren jetzt eine Menge neuer Konzepte. Diese werden nach und nach in später
 
 # Vordefinierte Typen
 
+## Nichts
+
+Der einfachste Typ ist das Nichts oder **void**. Es gibt wahrscheinlich keinen Wert dieses Typs. Jedenfall hat noch keiner einen Wert gesehen. Egal auf welcher Maschine, mit welchem Kompiler, der void-Typ braucht keinerlei Speicherplatz.
+Nur wenige Ausdrücke sind vom Typ void: Eine leere Klammer, eine Wertzuweisung und ein halber bedingter Ausdruck (siehe Bedingte Ausdrücke).
+
+Es gibt aber auch andere Ausdrücke, die keinen Speicher benötigen: Typen und Funktionen. Da kommen wir später noch drauf zu sprechen.
+
+## Bits
+
+Der zweiteinfachste Typ ist das **Bit**. Es kann **false** oder **true** sein.
+Bits werden haupsächlich in bedingten Ausdrücken und logischen Operationen benutzt.
+
+Ein Ausdruck der Form
+
+    <Bedingung> then <Folge> else <Alternative>
+
+ist ein **bedingter Ausdruck**. `Bedingung`, `Folge` und `Alternative` sind wieder Ausdrücke.
+`Bedingung` muß den Type `bit` haben.
+`Folge` und `Alternative` müssen in einen gemeinsamen Typ konvertierbar sein. Dieser ist der Wert des bedingten Ausdrucks.
+
+Ein Ausdruck der Form
+
+    <Bedingung> then <Folge>
+
+ist ein **halber bedingter Ausdruck**. `Bedingung`, `Folge` sind wieder Ausdrücke.
+`Bedingung` muß den Type `bit` haben.
+`Folge` muss nach `void` konvertierbar sein.
+Der Wert eines halben bedingten Ausdrucks ist immer `void`.
+
+Operationen, die ein Bit als Ergebnis liefern, werden **logische Operationen** genannt.
+Es gibt die Vergleichsoperationen, das logische Oder (`|`), Und (`&`) und Not (`~`)(siehe Prioritätenliste weiter oben)
+Bei den logischen Operationen Oder und Und ist zu beachten, das hier ein sogenanntes Kurzschlussverfahren benutzt wird.
+
 ## Ganze Zahlen
 
 Folgen von Ziffern 0-9 - eventuell angeführt von einem Vorzeichen - werden als ganze Zahlen bezeichnet.
 Die Zahlen werden als Bitfolgen dargestellt. Für Negative Zahlen wird das sogennannte Zweiercomplement verwendet.
 Die Frage ist, wieviel Bits hat eine Zahl?
 
-Jede Ganze Zahl hat in Reni den Typ bit(\<n\>), wobei n die Anzahl der Bits angibt.
+Jede Ganze Zahl hat in Reni den Typ number(\<n\>), wobei n die Anzahl der Bits angibt.
 Wenn man eine Zahl hinschreibt, so bekommt sie vom Kompiler einen Typ zugewiesen. Die Anzahl der Bits folgt aus der Größe der Zahl.
 
 Beispiele:
@@ -643,16 +679,16 @@ Das tut es auch nur, bis Variablen ins Spiel kommen. Und dabei ist die Wertzuwei
 
 Beispiel:
 
-    !mutable value : 5; # Typ ist bit(4)
-    value := value+1; # Kompilermeldung "Invalid Conversion"
+    !mutable value : 5; # Typ ist bit*4
+    value := value+1; # Fehler "Invalid Conversion"
 
-Nach den Regeln hat `value+1` den Typ bit(5), da value bit(4) und 1 bit(2) ist, und wir es mit einer Addition zu tun haben. Damit würde die Wertzuweisung eine Konvertierung erfordern, die möglicherweise den Wert verfälscht. Man nennt das auch Überlauf.
+Nach den Regeln hat `value+1` den Typ number(5), da value number(4) und 1 number(2) ist, und wir es mit einer Addition zu tun haben. Damit würde die Wertzuweisung eine Konvertierung erfordern, die möglicherweise den Wert verfälscht. Man nennt das auch Überlauf.
 
 In Reni wird bei dieser Schreibweise garnicht gecheckt, ob es wirklich einen Überlauf gäbe.
 
 Man kann auch sagen, "Ich weiss, was ich tue, mach einfach und beschwer dich nicht!". Das heißt in Reni **enable_cut**:
 
-    !mutable value : 5; # Typ ist bit(4)
+    !mutable value : 5; # Typ ist bit*4
     value := (value+1) enable_cut;
 
 Dann sagt man dem Kompiler, dass Abschneiden hier kein Problem ist. Das kompiliert dann so. Aber spätestens nach zwei weiteren Erhöhungen von value ist das Geld futsch bzw. zu Schulden geworden. Denn auch hier wird nicht gecheckt ob ein Überlauf stattfindet.
@@ -671,16 +707,101 @@ Das wird ermöglicht durch den Operator **to_number_of_base**.
     hexadecimal: 'e' to_number_of_base 16,
 
 Der Wert ist immer 14.
+
+Der String vor dem Operator kann Ziffern und Buchstaben enthalten. Es gehen nur die 26 Buchstaben des lateinischen Alphabets.
+
 Bemerkung: Die Vorzeichenregelung ist nicht geändert. Die Werte von to_number_of_base sind immer positiv. Deshalb ist der Wert des Elementes `binary` auch 14 und nicht -2.
 
 ## Festkommazahlen, Gleitkommazahlen
 
-_Noch nicht definiert. Vermutlich wird es so:
-Diese Zahlen werden von Reni nicht definiert. Die Implementierung erfolgt komplett in Bilbliotheken.
-Für Konstanten wird eine Stringdarstellung analog den Binär-, Oktal- und Hexadezimalzahlen angeboten. Um die Rechenoperationen performant zu gestalten, muß man diese Bibliotheken irgendwie mit auf den Zielprozessor zugeschnittenen Maschinenbefehlen versehen. Wie genau das gehen kann, ist noch mir nicht klar. Das ist vermutlich ziemliche Rocketscience._
+_Noch nicht definiert. Vielleicht wird es so:_
 
+Festkommazahlen haben den Typ fixed(\<bits,fractional_bits\>). Gleitkommazahlen haben den Typ float(\<bits,exponent_bits\>). Zum Erzeugen gibt es die Operatoren **to_fixed** und **to_float**
 
+    fixed1: "1" to_fixed(10,5),
+    float1: "1" to_float(64,8),
+    fixedPi: "3.141592653589793238462643383279" to_fixed(10,5),
+    floatPi: "3.141592653589793238462643383279" to_float(64,8)
 
+Die Arithmetik hat dann auch ähnliche Regeln für die Genauigkeit.
 
+_Das geht alles nicht so richtig, weil es eine viel zu starke Maschinenabhängikeit gibt.
+Am besten wäre es, diese Zahlen würden von Reni nicht definiert. Die Implementierung erfolgt komplett in Bilbliotheken. Um die Rechenoperationen performant zu gestalten, muß man diese Bibliotheken irgendwie mit auf den Zielprozessor zugeschnittenen Maschinenbefehlen versehen. Wie genau das gehen kann, ist noch mir nicht klar. Das ist vermutlich ziemliche Rocketscience._
 
+## Arrays
+
+Eine (endliche) Folge von Werten gleichen Typs wird als **Array** bezeichnet.
+Arrays haben einen Typ, der auf der Basis eines anderen Typs erstellt wird - der Typ, den die Elemente das Array haben.
+Ein Array kann man folgendermassen definieren:
+
+    arrayOfNumbers: 5 type * 10 instance()
+
+Das wären 10 Elemente vom Typ number(4). Oder die Typbezeichnung wäre number(4)\*10.
+Dieses Array kann man aber für nichts verwenden, da es standardmäßig schreibgeschützt ist.
+Um es schreiben zu können muß man wieder mutable verwenden. Diesmal aber eine spezielle Version für Arrays:
+
+    arrayOfNumbers: (5 type * 10) mutable instance()
+
+Jetzt kann man eine Wertzuweisung verwenden, um die Positionen des Array zu setzen:
+
+    arrayOfNumbers: (5 type * 10) mutable instance();
+    arrayOfNumbers(0) := 6;
+
+Damit wird das vorderste Element des Arrays auf 6 gesetzt.
+Man sieht, die Zählung fängt bei 0 an.
+Das Setzen liefert keinen Conversion-Error, da 5 und 6 zufällig die gleiche Anzahl Bits brauchen.
+
+    arrayOfNumbers: (5 type * 10) mutable instance();
+    arrayOfNumbers(0) := 8; Fehler "Invalid Conversion"
+
+würde einen Fehler melden.
+
+Auch die folgenden beiden Anweisungen funktionieren nicht:
+
+    arrayOfNumbers: (5 type * 10) mutable instance();
+    arrayOfNumbers(-1) := 6; # Fehler: Index out of range
+    arrayOfNumbers(10) := 6; # Fehler: Index out of range
+
+Der Fehler ist "Index out of range". Das funktioniert, weil die Arraygröße zur Kompilerzeit bekannt ist.
+
+Das wirft jetzt natürlich eine andere Frage auf: Gibt es auch Arrays zu Laufzeit bestimmbarer Größe? Die Antwort ist Jein. Aber das erfordert noch Zutaten, die erst später behandelt werden (Referenzen und Speicherverwaltung).
+Aber seid unbesorgt. Es gibt eine Lösung. Nur nicht mit Arrays direkt.
+
+Es gibt noch andere Formen, wie man ein Array anlegen kann.
+
+    arrayOfNumbers: (55 type * 10) mutable instance(@ ^);
+
+Der Instanzoperator erhält eine Funtion als Argument. Diese wird zum Initialisieren für jedes Element mit seinem Index aufgerufen. Der Typ des Indexparameters ist in diesem Fall `9 type`.
+Die Function `@ ^` wird so kompliliert, dass sie für alle Indizees einen Wert vom Typ `9 type` liefert, auch für Indizees kleiner als 9.
+Deshalb würde ein Elementtyp von `5 type` hier Fehlermeldungen auslösen. Denn die Instanzerzeugefunktion muß kompatible Werte erzeugen.
+
+Oder:
+
+    arrayOfNumbers: <<5 <<6;
+
+Das legt ein Array mit zwei 4-Bitzahlen 5 und 6 an.
+Hat man zwei Arrays A und B, so kann man sie zusammenbauen:
+
+    C: A << B;
+
+Die Elementtypen von A und B müssen irgendwie kompatibel sein. C ist dann ein Array mit `A count + B count` Elementen, dieses gemeinsamen Typs.
+
+Wenn eines der beiden Arrays mutable ist, so ist das zusammengesetzte Array auch mutable.
+Beim Zusammenbau kann man mit einem speziellen Zusammenbauoperator mutable erzeugen:
+
+    C: A <<:= B;
+
+Soweit Arrays.
+
+Nun ratet mal, was ein **String** ist?
+Na auch ein Array. Naja aber kein gewöhnliches Array.
+Ein Array hat außer mutable noch eine andere Option: **text_item**. Die besagt folgendes:
+Wenn es ein Bit-Array ist, legt text_item fest, dass es sich bei dem Bitarray um ein druckbares (oder lesbares) Zeichen handelt. Wenn es ein Array von druckbaren Zeichen ist, bestimmt text_item, dass das ein String ist.
+Damit kann man Stringtypen mit beliebig großen Zeichen definieren:
+
+    twoByteUnicodeStringLength20: ((false type * 16) text_item) * 20 instance();
+
+Das mag umständlich erscheinen. Ist es auch, aber wann braucht man das schon. Einmal in der Standard-Library.
+
+Naja, und natürlich wäre eine variable Länge auch ganz toll. Variable Länge für Strings gibts dann auch, wenn variable Arrays behandelt werden (Referenzen und Speicherverwaltung). Ist vollkommen dasselbe.
 
