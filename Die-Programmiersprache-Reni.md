@@ -453,7 +453,7 @@ Ein Ausdruck der Form
     <Bedingung> then <Folge> else <Alternative>
 
 ist ein **bedingter Ausdruck**. `Bedingung`, `Folge` und `Alternative` sind wieder Ausdrücke.
-`Bedingung` muß den Type `bit` haben.
+`Bedingung` muß einen Typ haben, der nach `bit` konvertierbar ist.
 `Folge` und `Alternative` müssen in einen gemeinsamen Typ konvertierbar sein. Dieser ist der Wert des bedingten Ausdrucks.
 
 Ein Ausdruck der Form
@@ -461,13 +461,31 @@ Ein Ausdruck der Form
     <Bedingung> then <Folge>
 
 ist ein **halber bedingter Ausdruck**. `Bedingung`, `Folge` sind wieder Ausdrücke.
-`Bedingung` muß den Type `bit` haben.
-`Folge` muss nach `void` konvertierbar sein.
+`Folge` muss hier nach `void` konvertierbar sein.
 Der Wert eines halben bedingten Ausdrucks ist immer `void`.
 
 Operationen, die ein Bit als Ergebnis liefern, werden **logische Operationen** genannt.
-Es gibt die Vergleichsoperationen, das logische Oder (`|`), Und (`&`) und Not (`~`)(siehe Prioritätenliste weiter oben)
-Bei den logischen Operationen Oder und Und ist zu beachten, das hier ein sogenanntes Kurzschlussverfahren benutzt wird.
+Die Vergleichsoperationen sind Beispiele dafür.
+Es gibt in der Basissprache keine Implementierung von `|` und `&`. Dafür benutzt man verschachtelte bedingte Ausdrücke.
+Das logische Oder sowie das logische Und werden in der Standardlibrary bereitgestellt.
+Um sie als Funktionen zu schreiben, benötigt man Sprachmittel, welche später dargestellt werden (Pseudomember und Makrofunktionen).
+
+Für den Moment genügt es, sich folgende Funktionsdefinitionen vorzustellen:
+
+    & : @
+    {
+        left: ^ _A_T_ 0;
+        right:^ _A_T_ 1;
+        return: left then right else false
+    } return;
+
+    | : @
+    {
+        left: ^ _A_T_ 0;
+        right:^ _A_T_ 1;
+        return: left then true else right
+    } return;
+
 
 ## Ganze Zahlen
 
@@ -791,6 +809,7 @@ Beim Zusammenbau kann man mit einem speziellen Zusammenbauoperator mutable erzeu
 
     C: A <<:= B;
 
+`<<:=` ist mit vier Zeichen der wohl längste Operator aller Zeiten.
 Soweit Arrays.
 
 Nun ratet mal, was ein **String** ist?
