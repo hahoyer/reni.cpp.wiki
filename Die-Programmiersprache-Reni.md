@@ -782,14 +782,14 @@ Auch die folgenden beiden Anweisungen funktionieren nicht:
 
 Der Fehler ist "Index out of range". Das funktioniert, weil die Arraygröße zur Kompilerzeit bekannt ist.
 
-Das wirft jetzt natürlich eine andere Frage auf: Gibt es auch Arrays zu Laufzeit bestimmbarer Größe? Die Antwort ist Jein. Aber das erfordert noch Zutaten, die erst später behandelt werden (Referenzen und Speicherverwaltung).
+Das wirft jetzt natürlich eine andere Frage auf: Gibt es auch Arrays mit zur Laufzeit bestimmbarer Größe? Die Antwort ist Jein. Aber das erfordert noch Zutaten, die erst später behandelt werden (Referenzen und Speicherverwaltung).
 Aber seid unbesorgt. Es gibt eine Lösung. Nur nicht mit Arrays direkt.
 
 Es gibt noch andere Formen, wie man ein Array anlegen kann.
 
     arrayOfNumbers: (55 type * 10) mutable instance(@ ^);
 
-Der Instanzoperator erhält eine Funtion als Argument. Diese wird zum Initialisieren für jedes Element mit seinem Index aufgerufen. Der Typ des Indexparameters ist in diesem Fall `9 type`.
+Der Instanzoperator erhält eine Funktion als Argument. Diese wird zum Initialisieren für jedes Element mit seinem Index aufgerufen. Der Typ des Indexparameters ist in diesem Fall `9 type`.
 Die Function `@ ^` wird so kompliliert, dass sie für alle Indizees einen Wert vom Typ `9 type` liefert, auch für Indizees kleiner als 9.
 Deshalb würde ein Elementtyp von `5 type` hier Fehlermeldungen auslösen. Denn die Instanzerzeugefunktion muß kompatible Werte erzeugen.
 
