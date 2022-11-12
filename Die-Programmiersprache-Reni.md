@@ -693,7 +693,7 @@ Wenn man jetzt mit Zahlen rechnet, dann wird der Typ des Ergebnisses aus den Typ
 Man beachte, dass die Werte dabei keine Rolle spielen. Die Regeln sollen sicher stellen, dass die Operationen keinen Überlauf erzeugen - egal welche Werte die Operanden haben.
 
 Das sieht sehr einfach aus und man kann kaum glauben, dass das immer so funktioniert.
-Das tut es auch nur, bis Variablen ins Spiel kommen. Und dabei ist die Wertzuweisung der Spielverderber.
+Das tut es auch nur solange, bis Variablen ins Spiel kommen. Und dabei ist die Wertzuweisung der Spielverderber.
 
 Beispiel:
 
@@ -712,7 +712,7 @@ Man kann auch sagen, "Ich weiss, was ich tue, mach einfach und beschwer dich nic
 Dann sagt man dem Kompiler, dass Abschneiden hier kein Problem ist. Das kompiliert dann so. Aber spätestens nach zwei weiteren Erhöhungen von value ist das Geld futsch bzw. zu Schulden geworden. Denn auch hier wird nicht gecheckt ob ein Überlauf stattfindet.
 Wenn man das will, muß man selbst einen Test programmieren.
 
-Bemerkung für Experten: Die interne Darstellung der Zahlen kann auch mehr Bits haben als Anzahl der Bits des Typs. Vermutlich wird da immer auf ganze Byte oder Machschinenwortlänge aufgerundet. Das hängt vom Kompiler ab.
+Bemerkung für Experten: Die interne Darstellung der Zahlen kann auch mehr Bits haben als Anzahl der Bits des Typs. Vermutlich wird da immer auf ganze Byte oder Machschinenwortlänge aufgerundet. Das hängt vom Kompiler ab. 
 
 ## Binär-, Oktal- und Hexadezimalzahlen
 
