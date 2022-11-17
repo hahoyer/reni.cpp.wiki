@@ -1,7 +1,7 @@
 # "Hello world"
-Die einfachsten Elemente von "Reni" sind **ganze Zahlen**. Da gibt es nicht viel zu sagen: Folgen von Ziffern 0-9, eventuell mit einem vorangestellten Minuszeichen (-).
+Die einfachsten Objekte von "Reni" sind **ganze Zahlen**. Da gibt es nicht viel zu sagen: Folgen von Ziffern 0-9, eventuell mit einem vorangestellten Minuszeichen (-).
 
-Ein wenig komplexere Elemente sind **Zeichenketten**. Das sind irgendwelche Zeichen, die von einfachen (') oder doppelten (") Anführungsstrichen begrenzt sind.
+Ein wenig komplexere Objekte sind **Zeichenketten**. Das sind irgendwelche Zeichen, die von einfachen (') oder doppelten (") Anführungsstrichen begrenzt sind.
 
 Folgendes ist dabei zu beachten:
 
@@ -194,7 +194,7 @@ Beispiel:
 
 Man beachte, dass das Lambdasymbol nun `@!` ist und nicht nur `@`.
 
-Bemerkung: In einer solchen Funktion liefert die Verwendung des Argumentsymbols (`^`) einen Fehler.
+*Bemerkung: In einer solchen Funktion liefert die Verwendung des Argumentsymbols (`^`) einen Fehler.*
 
 Da entsteht natürlich sofort die Frage nach der Möglichkeit, die Property auch zu setzen, also so etwas wie `y:=2` zu erlauben.
 Die Antwort ist: Natürlich geht das! Man muss dann aber spezifizieren, was gemacht werden soll bei `y:=2`.
@@ -225,11 +225,12 @@ der Getter.
 
 Im Beispiel wird der Wert von `y` auf den Wert von `x` zurückgeführt. `y` ist immer um 3 größer als `x`. Das Beispiel mag in seiner Einfachkeit nicht sehr sinnvoll aussehen, aber derartige Anwendungen für Properties - wenngleich etwas komplizierter - gibt es beim Programmieren zuhauf.
 
-Bemerkung 1: Die Möglichkeit, einen Setter zu deklarieren gibt es nicht nur für Properties sondern auch für mit dem Symbol `@` deklarierten Funktionen. Das ist etwas seltsam und wird vermutlich nicht wirklich oft benötigt. Es gibt aber keinen Grund, es zu verbieten.
+*Bemerkung 1: Die Möglichkeit, einen Setter zu deklarieren gibt es nicht nur für Properties sondern auch für mit dem Symbol `@` deklarierten Funktionen. Das ist etwas seltsam und wird vermutlich nicht wirklich oft benötigt. Es gibt aber keinen Grund, es zu verbieten.*
 
-Bemerkung 2: Eine Benutzung von `new_value` in einem Getter oder einer gewöhnlichen Funktion liefert einen Fehler.
+*Bemerkung 2: Eine Benutzung von `new_value` in einem Getter oder einer gewöhnlichen Funktion liefert einen Fehler.*
 
-Bemerkung 3: Es ist auch möglich, nur den Setter zu spezifizieren. Dann kann man auf die Funktion oder Property nur mit dem Setter zugreifen.
+*Bemerkung 3: Es ist auch möglich, nur den Setter zu spezifizieren. Dann kann man auf die Funktion oder Property nur mit dem Setter zugreifen.*
+
 (leicht perverses) Beispiel:
 
     String: ("Value at ", ^, " will be ", new_value) dump_print @;
@@ -385,7 +386,7 @@ Das liefert wieder die Fehlermeldungen "Undefined element" bei `complex` und `pa
 
 Natürlich kann diese Tags beliebig kombinieren und so Strukturen erschaffen, die sowohl nach Aussen sichtbare als auch private Elemente haben.
 
-Bemerkung: Die Funktion `dump_print` ist eine Debug-Funktion und kümmert sich absolut nicht um public und positional.
+*Bemerkung: Die Funktion `dump_print` ist eine Debug-Funktion und kümmert sich absolut nicht um public und positional.*
 
 ## Variable, Wertzuweisung und Typen
 
@@ -400,7 +401,7 @@ Der Wert hat den Tag `!mutable`, die Währung nicht.
 Deshalb wird der Versuch, die Währung zu ändern, einen Kompilerfehler auslösen.
 Die gesamte Struktur (`money`) muß auch als Variable erklärt werden, damit eine Änderung eines Elementes erlaubt ist.
 
-Bemerkung: Funktionen und Properties können nicht zu Variablen erklärt werden.
+*Bemerkung: Funktionen und Properties können nicht zu Variablen erklärt werden.*
 
 Um eine Wertzuweisung richtig zu verstehen benötigt man ein weiteres Konzept: das eines Types.
 Jeder Wert hat einen Typ. Zum Beispiel hat 20 den Typ number(6).
@@ -712,7 +713,7 @@ Man kann auch sagen, "Ich weiss, was ich tue, mach einfach und beschwer dich nic
 Dann sagt man dem Kompiler, dass Abschneiden hier kein Problem ist. Das kompiliert dann so. Aber spätestens nach zwei weiteren Erhöhungen von value ist das Geld futsch bzw. zu Schulden geworden. Denn auch hier wird nicht gecheckt ob ein Überlauf stattfindet.
 Wenn man das will, muß man selbst einen Test programmieren.
 
-Bemerkung für Experten: Die interne Darstellung der Zahlen kann auch mehr Bits haben als Anzahl der Bits des Typs. Vermutlich wird da immer auf ganze Byte oder Machschinenwortlänge aufgerundet. Das hängt vom Kompiler ab. 
+*Bemerkung für Experten: Die interne Darstellung der Zahlen kann auch mehr Bits haben als Anzahl der Bits des Typs. Vermutlich wird da immer auf ganze Byte oder Machschinenwortlänge aufgerundet. Das hängt vom Kompiler ab.*
 
 ## Binär-, Oktal- und Hexadezimalzahlen
 
@@ -728,7 +729,7 @@ Der Wert ist immer 14.
 
 Der String vor dem Operator kann Ziffern und Buchstaben enthalten. Es gehen nur die 26 Buchstaben des lateinischen Alphabets.
 
-Bemerkung: Die Vorzeichenregelung ist nicht geändert. Die Werte von to_number_of_base sind immer positiv. Deshalb ist der Wert des Elementes `binary` auch 14 und nicht -2.
+*Bemerkung: Die Vorzeichenregelung ist nicht geändert. Die Werte von to_number_of_base sind immer positiv. Deshalb ist der Wert des Objekts `binary` auch 14 und nicht -2.*
 
 ## Festkommazahlen, Gleitkommazahlen
 
@@ -749,7 +750,7 @@ Am besten wäre es, diese Zahlen würden von Reni nicht definiert. Die Implement
 ## Arrays
 
 Eine (endliche) Folge von Werten gleichen Typs wird als **Array** bezeichnet.
-Arrays haben einen Typ, der auf der Basis eines anderen Typs erstellt wird - der Typ, den die Elemente das Array haben.
+Arrays haben einen Typ, der auf der Basis eines anderen Typs erstellt wird - der Typ, den die Elemente des Arrays haben.
 Ein Array kann man folgendermassen definieren:
 
     arrayOfNumbers: 5 type * 10 instance()
@@ -823,4 +824,52 @@ Damit kann man Stringtypen mit beliebig großen Zeichen definieren:
 Das mag umständlich erscheinen. Ist es auch, aber wann braucht man das schon. Einmal in der Standard-Library.
 
 Naja, und natürlich wäre eine variable Länge auch ganz toll. Variable Länge für Strings gibts dann auch, wenn variable Arrays behandelt werden (Referenzen und Speicherverwaltung). Ist vollkommen dasselbe.
+
+# Objektorientierung
+
+Reden wir über Objektorientierung.
+Objekte sind die Grundbestandteile der Sprache.
+Das Programm wird gebildet indem Objekte durch Operationen verknüpft werden.
+Die Operationen sind im Wesentlichen Eigenschaften der Objekte.
+Das ist nicht ganz präzise. Eigentlich ist es so: Die Objekte haben einen Typ und dieser hat die Operationen als Eigenschaften.
+Beispielsweise ist 10 ein Objekt vom Typ number(5). Der Typ number(5) stellt zum Beispiel die Operationen Plus, Minus, Mal und Geteilt bereit.
+Im vorigen Kapitel wurden einige Typen vorgestellt.
+Diese haben die Besonderheit, dass die Eigenschaften vorgegeben sind.
+Objektorientierung bedeutet aber üblicherweise, dass man eigene Typen erstellen kann, mit eigenen Eigenschaften.
+Die Basis dafür sind die bereits besprochenen Compounds.
+Hier nochmal zu Erinnerung:
+
+    !mutable money : {!public !mutable value: 20, !public currency: "Yen"};
+
+Die Variable money ist ein Objekt vom Typ compound(!public !mutable value: 20, !public currency: "Yen").
+Solche Typen nennen wir manchmal auch Klassen, analog der gängigen Terminologie.
+Sehr oft kommen solche Definitionen innerhalb einer Funktion vor. Man will ja schliesslich nicht nur ein Objekt eines Typs haben.
+
+    CreateMoneyValue : @ {!public !mutable value: ^ _A_T_ 0, !public currency: ^ _A_T_ 1};
+    !mutable money : CreateMoneyValue(20,"Yen");
+
+Was da beim Typ in der Klammer steht entspricht ziemlich genau die Deklaration der Variablen money.
+Dieses Objekt hat genau die Eigenschaften, die wir ihm in der Deklaration verliehen haben.
+Man sagt auch, "die Eigenschafen sind gekapselt" (**Kapselung**).
+Das bedeutet, die Eigenschaften "value" und "currency" haben nur für Objekte dieses Typs diese Bedeutung.
+Man kann diese Eigenschaften in einer anderen "Kapsel" - d. h. in einem anderen Typ - deklarieren, mit einer völlig anderen Bedeutung.
+Weil man aber immer sowas schreibt wie `money value` oder `MountainSize value` weiß man auch immer, welche Bedeutung gemeint ist.
+Das nennt man **Polymorphie**.
+Hätte man diese Feature nicht, würde es vielleicht so aussehen `MoneyValue(value)` bzw. `HeightValue(MountainSize)`.
+Man müsste also die Namen der Eigenschaften so wählen, dass sie progammweit eindeutig sind .
+Ein Unterfangen, das offensichtlich nur bei kleinen Programmen halbwegs funktioniert.
+
+*Bemerkung: Polymorphie hat noch eine andere Seite. Funktionen können sich unterschiedlich verhalten, in Abhängigkeit vom Typ der beim Aufruf verwendeten Argumente. Das gehört nicht direkt zur Objektorientierung. Es wird später noch genauer behandelt.*
+
+In richtigen Anwendungen passiert es sehr häufig, dass Klassen entstehen, die sehr groß bis riesig sind.
+Ich will versuchen, das an am Beispiel einer Kundenverwaltung zu illustrieren
+Unser obiges Beispiel benötigt noch Arithmetik, Währungsumrechnung, nutzerfreundliche Darstellung unter verschiedenen Bedingungen, und und und.
+Um dies zu managen, ist es unter Umständen hilfreich, die Klasse in Aspekte aufzuteilen. Aspekte sind natürlich auch wieder Klassen.
+
+
+
+Die dritte wichtige Eigenschaft einer objektorientierten Programmiersprache ist **Vererbung**.
+
+
+## Mix-ins
 
