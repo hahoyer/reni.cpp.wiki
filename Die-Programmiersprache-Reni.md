@@ -745,7 +745,11 @@ Festkommazahlen haben den Typ fixed(\<bits,fractional_bits\>). Gleitkommazahlen 
 Die Arithmetik hat dann auch ähnliche Regeln für die Genauigkeit.
 
 _Das geht alles nicht so richtig, weil es eine viel zu starke Maschinenabhängikeit gibt.
-Am besten wäre es, diese Zahlen würden von Reni nicht definiert. Die Implementierung erfolgt komplett in Bilbliotheken. Um die Rechenoperationen performant zu gestalten, muß man diese Bibliotheken irgendwie mit auf den Zielprozessor zugeschnittenen Maschinenbefehlen versehen. Wie genau das gehen kann, ist noch mir nicht klar. Das ist vermutlich ziemliche Rocketscience._
+Am besten wäre es, diese Zahlen würden von Reni nicht definiert. Die Implementierung erfolgt komplett in Bilbliotheken.
+Um die Rechenoperationen performant zu gestalten, 
+muß man diese Bibliotheken irgendwie mit auf den Zielprozessor zugeschnittenen Maschinenbefehlen versehen. 
+Wie genau das gehen kann, ist noch mir nicht klar. Das ist vermutlich ziemliche Rocketscience.
+Vielleicht wird es über Mods gelöst. Mit Mods wird man den Compiler erweitern können_
 
 ## Arrays
 
