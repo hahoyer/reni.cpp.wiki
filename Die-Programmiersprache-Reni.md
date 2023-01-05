@@ -877,3 +877,4 @@ Die dritte wichtige Eigenschaft einer objektorientierten Programmiersprache ist 
 
 ## Mix-ins
 
+Ein **Mix-in** ist die Möglichkeit das Verhalten eines Objektes durch ein anderes oder mehrere andere zu erweiteren.
